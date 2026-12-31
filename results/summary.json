@@ -1357,11 +1357,11 @@
   }
  ],
  "run": {
-  "run_id": "5d2d6d4a-2188-497a-9c2d-74f7e066bd61",
-  "started_at": "2026-12-31T19:27:31+00:00",
-  "finished_at": "2026-12-31T19:27:31+00:00",
+  "run_id": "a0863669-2e5a-4bb4-889f-3d766983807d",
+  "started_at": "2026-12-31T19:30:58+00:00",
+  "finished_at": "2026-12-31T19:30:59+00:00",
   "rows_loaded": 27830,
-  "code_version": "ed4a930ff05f9bd1b7b838ab721507968cbf24ae",
+  "code_version": "eea73b5786054d7206f13c2a2cb9d6914f6f3e9c",
   "source_fingerprint": "4896007eaa73bd0cec53eeed787b150dcb1221fda220ef3ca03385d9177c6a19"
  }
 }
