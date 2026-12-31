@@ -12,7 +12,7 @@ configure, run, check and write. Never type a statistic from memory or adjust on
 Confirm the team, the tournaments and the question. If the user has already said, start.
 
 ## 2. Get the code and see what data exists
-- Clone the repo if it is not already here. Install `requirements-dev.txt` and poppler (`pdftotext`). Set `PYTHONPATH=src`.
+- Clone the repo if it is not already here. Install `requirements-dev.txt`. Set `PYTHONPATH=src`.
 - List the available competitions in StatsBomb's `competitions.json` and count the team's matches.
 - Find FIFA match reports on fifatrainingcentre.com for World Cups. Other tournaments usually have none.
 - Tell the user early if there are fewer than 5 matches or 50 shots. The result would be too uncertain to publish.

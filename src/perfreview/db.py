@@ -9,7 +9,6 @@ import datetime as dt
 import hashlib
 import os
 import re
-import struct
 import subprocess
 import time
 import uuid
@@ -24,28 +23,16 @@ from .common import ROOT
 from .quality import Check
 from .schema import DATA_TABLES, metadata, pipeline_run, quality_result
 
-SQL_COPT_SS_ACCESS_TOKEN = 1256
 VIEWS = ROOT / "sql" / "views.sql"
 
 
 def _azure_engine(server: str, database: str) -> Engine:
-    from azure.identity import DefaultAzureCredential
-
     if not re.fullmatch(r"[a-z0-9-]+\.database\.windows\.net", server):
         raise ValueError("AZURE_SQL_SERVER must look like myserver.database.windows.net")
-    url = URL.create("mssql+pyodbc", host=server, port=1433, database=database, query={
-        "driver": "ODBC Driver 18 for SQL Server", "Encrypt": "yes",
-        "TrustServerCertificate": "no"})
-    engine = create_engine(url, fast_executemany=True, pool_pre_ping=True, connect_args={"timeout": 60})
-    credential = DefaultAzureCredential()
-
-    @event.listens_for(engine, "do_connect")
-    def _token(_dialect, _record, cargs, cparams):
-        cargs[0] = cargs[0].replace(";Trusted_Connection=Yes", "")
-        token = credential.get_token("https://database.windows.net/.default").token.encode("utf-16-le")
-        cparams["attrs_before"] = {
-            SQL_COPT_SS_ACCESS_TOKEN: struct.pack(f"<I{len(token)}s", len(token), token)}
-    return wake(engine)
+    # ActiveDirectoryDefault picks up the current "az login", or a managed identity inside Azure.
+    url = URL.create("mssql+mssqlpython", host=server, port=1433, database=database, query={
+        "authentication": "ActiveDirectoryDefault", "Encrypt": "yes", "TrustServerCertificate": "no"})
+    return wake(create_engine(url, pool_pre_ping=True))
 
 
 def wake(engine: Engine, tries: int = 6, pause: float = 15) -> Engine:
@@ -56,7 +43,7 @@ def wake(engine: Engine, tries: int = 6, pause: float = 15) -> Engine:
                 connection.execute(text("SELECT 1"))
             return engine
         except DBAPIError as error:
-            if attempt == tries - 1 or "40613" not in str(error) and "timeout" not in str(error).lower():
+            if attempt == tries - 1 or not re.search(r"40613|not currently available|timeout|timed out", str(error), re.I):
                 raise
             time.sleep(pause)
 

@@ -7,12 +7,12 @@ data is stored, and neither the PDFs nor their tables are republished.
 from __future__ import annotations
 
 import re
-import subprocess
 from pathlib import Path
 
 import pandas as pd
+import pypdfium2
 
-from ..common import CACHE, fetch
+from ..common import fetch
 
 NUM = r"(\d[\d.]*)"
 PAIR = NUM + r"(?:\s*\((\d+)\))?"
@@ -25,12 +25,33 @@ STATS = {
 }
 TITLE = re.compile(r"^\s*(\S.*?)\s+(\d+)\s*-\s*(\d+)\s+(\S.*?)\s*$", re.M)
 DATE = re.compile(r"(\d{1,2} [A-Z][a-z]+ \d{4})")
-PLAYER = re.compile(r"^\s*(\d{1,2})\s+(\D+?)\s+((?:\d+(?:\.\d+)?\s+){8}\d+(?:\.\d+)?)\s*$", re.M)
+PLAYER = re.compile(r"^\s*(\d{1,2})\s+(\D+?)\s+((?:\d+(?:\.\d+)?\s+){4,8}\d+(?:\.\d+)?)\s*$", re.M)
 
 
 def pdf_text(body: bytes) -> str:
-    return subprocess.run(["pdftotext", "-layout", "-", "-"], input=body,
-                          capture_output=True, check=True).stdout.decode("utf-8", "replace")
+    document = pypdfium2.PdfDocument(body)
+    try:
+        pages = [page.get_textpage().get_text_range() for page in document]
+    finally:
+        document.close()
+    return "\n".join(pages).replace("\r\n", "\n")
+
+
+def speed_zones(values: list[float]) -> list[float] | None:
+    """Total distance and five speed zones for one player.
+
+    Some reports draw zeros apart from their row, so a row can be short. The zones must add up to
+    the total: once they do, whatever is missing is zero. A row that never adds up is not a player.
+    FIFA rounds each zone, so the sum can be a metre or so out.
+    """
+    if len(values) == 9:
+        return values[:6] if abs(sum(values[1:6]) - values[0]) <= 5 else None
+    total, zones = values[0], []
+    for value in values[1:6]:
+        zones.append(value)
+        if abs(sum(zones) - total) <= 2:
+            return [total, *zones, *[0.0] * (5 - len(zones))]
+    return None
 
 
 def parse_report(text: str) -> tuple[dict, dict]:
@@ -58,7 +79,8 @@ def parse_report(text: str) -> tuple[dict, dict]:
     # Physical tables: one per team, in title order.
     tables = re.split(r"^\s*Physical Data\b.*$", text, flags=re.M)[1:]
     for row, table in zip(out, tables):
-        players = [[float(v) for v in m.group(3).split()] for m in PLAYER.finditer(table)]
+        found = (speed_zones([float(v) for v in m.group(3).split()]) for m in PLAYER.finditer(table))
+        players = [p for p in found if p]
         row["players"] = len(players)
         row["distance_from_players_km"] = sum(p[0] for p in players) / 1000
         row["high_speed_km"] = sum(p[4] + p[5] for p in players) / 1000   # zones 4 and 5

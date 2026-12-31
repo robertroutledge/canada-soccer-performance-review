@@ -51,6 +51,12 @@ def test_fifa_report_is_read_and_summed_to_team_level():
     assert not any("SAMPLE" in str(v) for v in north.values()), "player names must not leave the parser"
 
 
+def test_missing_zeros_are_restored_only_when_the_zones_add_up():
+    assert fifa.speed_zones([100, 60, 30, 10, 14, 1, 22.8]) == [100, 60, 30, 10, 0, 0]
+    assert fifa.speed_zones([100, 50, 30, 10, 6, 4, 20, 5, 30.1]) == [100, 50, 30, 10, 6, 4]
+    assert fifa.speed_zones([100, 1, 2, 3, 4, 5]) is None
+
+
 def test_club_and_country_names_match():
     assert asa.same_player("Tani Oluwaseyi", "Tanitoluwa Oluwaseyi")
     assert asa.same_player("Cloe Lacasse", "Cloé Zoé Eyja Lacasse")

@@ -106,7 +106,6 @@ def test_sql_is_valid_for_azure():
 
 
 def test_azure_refuses_unexpected_servers(monkeypatch):
-    pytest.importorskip("azure.identity")
     monkeypatch.setenv("AZURE_SQL_SERVER", "evil.example.com")
     monkeypatch.setenv("AZURE_SQL_DATABASE", "x")
     with pytest.raises(ValueError):

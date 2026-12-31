@@ -57,7 +57,7 @@ flowchart LR
 
 ## Run it
 
-Needs Python 3.13 and `pdftotext` (`apt install poppler-utils`, `brew install poppler` or `choco install poppler`).
+Needs Python 3.12 or newer. Everything else installs with pip.
 
 ```bash
 pip install -r requirements-dev.txt
@@ -66,17 +66,17 @@ python -m perfreview run         # downloads about 140 MB the first time
 python -m pytest
 ```
 
-**With Azure SQL instead of SQLite.** The SQL is checked for T-SQL syntax, but this path has not yet been run on a live
-Azure database. Install the [ODBC Driver 18](https://learn.microsoft.com/sql/connect/odbc/download-odbc-driver-for-sql-server),
-then:
+**On Azure SQL Database.** Open [Azure Cloud Shell](https://shell.azure.com) (Bash) and run:
 
-```powershell
-az login
-./infra/azure/deploy.ps1 -ServerName <a-unique-name> -MyIp <your-public-ip> -WhatIf   # preview, then run without -WhatIf
-pip install -r requirements-azure.txt
-# set the two environment variables the script prints, then:
-python -m perfreview run
+```bash
+git clone https://github.com/robertroutledge/canada-soccer-performance-review && cd canada-soccer-performance-review
+bash infra/azure/cloudshell.sh plan    # shows what would be created
+bash infra/azure/cloudshell.sh run     # creates the free database and runs the whole pipeline on it
 ```
+
+This script has not been run on live Azure yet. It uses the free tier with a hard stop at the monthly limit, Microsoft Entra sign-in with no passwords, and a firewall rule
+for the Cloud Shell session only, which is removed afterwards. To run from your own Windows computer instead, use
+[`deploy.ps1`](infra/azure/deploy.ps1).
 
 ## Method
 

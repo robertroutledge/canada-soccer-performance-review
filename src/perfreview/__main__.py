@@ -21,8 +21,8 @@ def load(config, engine) -> None:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="perfreview")
-    parser.add_argument("step", choices=["init-db", "load", "analyse", "report", "run"],
-                        help="run = every step in order")
+    parser.add_argument("step", choices=["init-db", "load", "analyse", "report", "run", "verify"],
+                        help="run = every step in order, verify = show what the database holds")
     parser.add_argument("--config", default="canada", help="file name in config/, without .yaml")
     args = parser.parse_args(argv)
     config = load_config(args.config)
@@ -37,6 +37,14 @@ def main(argv=None) -> int:
         from . import report
         for path in report.build(json.loads((RESULTS / "summary.json").read_text())):
             print(f"Wrote {path}")
+    if args.step == "verify":
+        engine = db.get_engine()
+        print(f"Database: {engine.dialect.name} at {engine.url.host or 'this computer'}")
+        if engine.dialect.name == "mssql":
+            print(db.query(engine, "SELECT @@VERSION AS v")["v"][0].splitlines()[0])
+        print(db.query(engine, "SELECT * FROM v_last_run").T.to_string(header=False))
+        for table in db.DATA_TABLES:
+            print(f"{table.name}: {db.query(engine, f'SELECT COUNT(*) AS n FROM {table.name}')['n'][0]:,} rows")
     return 0
 
 
