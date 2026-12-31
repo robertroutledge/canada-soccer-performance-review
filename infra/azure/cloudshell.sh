@@ -13,8 +13,9 @@ RG="${RG:-rg-perfreview}"
 DB="${DB:-perfreview}"
 LOCATION="${LOCATION:-canadacentral}"
 SUBSCRIPTION=$(az account show --query id -o tsv)
-# Server names are shared by all of Azure, so add a short code that is stable for this subscription.
-SERVER="${SERVER:-sql-perfreview-$(printf %s "$SUBSCRIPTION" | sha256sum | cut -c1-8)}"
+# Server names are shared by all of Azure and tied to one region, even after a failed attempt,
+# so add a short code that is stable for this subscription and region.
+SERVER="${SERVER:-sql-perfreview-$(printf %s "$SUBSCRIPTION/$LOCATION" | sha256sum | cut -c1-8)}"
 RULE="cloudshell-session"
 
 echo "Subscription: $(az account show --query name -o tsv)"
