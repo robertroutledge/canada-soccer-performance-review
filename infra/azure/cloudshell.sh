@@ -36,7 +36,8 @@ close_firewall() {
 
 echo "== Creating what is missing"
 az provider register --namespace Microsoft.Sql --wait
-az group create -n "$RG" -l "$LOCATION" -o none
+# An existing group keeps its own location; the server can be in another region.
+if [ "$(az group exists -n "$RG")" != "true" ]; then az group create -n "$RG" -l "$LOCATION" -o none; fi
 if ! az sql server show -g "$RG" -n "$SERVER" -o none 2>/dev/null; then
   az sql server create -g "$RG" -n "$SERVER" -l "$LOCATION" --minimal-tls-version 1.2 \
     --enable-ad-only-auth --external-admin-principal-type User \
