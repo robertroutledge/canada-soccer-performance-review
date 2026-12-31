@@ -1,0 +1,123 @@
+lang: en
+file: how-it-was-built.html
+other: {file: comment-cest-fait.html, lang: fr, label: Français}
+title: Routledge Canada Soccer Application
+description: How the Canada performance review was built, from raw data to finished page.
+kicker: Companion to the Canada performance review
+back: {file: index.html, label: The performance review}
+h1: How the review was built
+lede: >-
+  Four public sources, one database, tested models and a page anyone can read. This is how the pieces fit together, what was
+  checked, and what is still untested.
+see: "In the code:"
+flow_title: How the pipeline works
+flow:
+  - {h: Collect, t: "Four public sources, with downloads kept on the private side"}
+  - {h: Join and strip, t: "Match teams, dates and players, then drop the names"}
+  - {h: Check, t: "{{ checks.total }} checks. A blocking failure stops here and keeps the last good data"}
+  - {h: Load, t: "Replace all tables in one step, or none, and log the run"}
+  - {h: Analyse and publish, t: "Read SQL views, run the models, test the wording, write the pages"}
+flow_text: >-
+  The last run loaded {{ '{:,}'.format(r.run.rows_loaded) }} rows. Running it again on the same data gives the same result,
+  confirmed by a content fingerprint. It uses SQLite on a laptop, and the same code is set up for Azure SQL Database.
+flow_links: [{t: Pipeline, u: src/perfreview}, {t: Database, u: src/perfreview/db.py}]
+join_title: Four sources, one version of the truth
+join_text: >-
+  Each source spells teams, dates and players differently. The pipeline settles on one spelling and one record per match, so
+  every number in the review comes from the same place. Where two sources cover the same match, it compares them.
+join_head: [Source, What it adds, How it joins]
+join:
+  - {a: StatsBomb events, b: "Shots, passes, pressures and chance values", c: "The base record for each match"}
+  - {a: FIFA match reports, b: "Distance, speed and later matches", c: "Date and team, checked against StatsBomb scores"}
+  - {a: American Soccer Analysis, b: "How the same players finish for their clubs", c: "Player name, used once and then dropped"}
+  - {a: International results, b: "Strength of each opponent", c: "Date and both teams, allowing one day for time zones"}
+join_links: [{t: Joining the sources, u: src/perfreview/transform.py}, {t: SQL views, u: sql/views.sql}]
+method_title: One method for both teams
+method_text: >-
+  The men's and women's teams go through identical definitions, checks and models. One settings file decides which team and
+  tournaments are reviewed.
+method:
+  - {h: Compare with everyone, t: "Canada is measured against every other team in {{ matches_total }} international matches, not against a target I picked."}
+  - {h: Allow for the opponent, t: "Strength ratings use only results from before each match, so a rating never contains the result it helps explain."}
+  - {h: Test against luck, t: "Every shot is replayed 100,000 times to see how often chance alone gives a result this low."}
+  - {h: Check with later data, t: "The pattern was tested again on the 2026 World Cup, using a different provider."}
+method_links: [{t: Settings, u: config/canada.yaml}, {t: Analysis, u: src/perfreview/analysis.py}]
+checks_title: What is checked on every load
+checks_text: >-
+  {{ checks.passed }} of {{ checks.total }} passed. The remaining one is a warning, left visible on purpose: FIFA and StatsBomb count
+  passes differently, by up to about 20%.
+checks_head: [Check, If it fails, Result]
+severity: {error: Stops the load, warning: Raises a warning}
+outcome: {pass: Passed, fail: Warning}
+check_names:
+  all_fifa_reports_parsed: Every FIFA report was read in full
+  columns_match_schema: Tables hold only the approved columns
+  every_match_has_ratings: Every match has an opponent strength rating
+  fifa_and_statsbomb_agree_on_goals: FIFA and StatsBomb agree on every score
+  fifa_and_statsbomb_agree_on_passes: FIFA and StatsBomb pass counts are within 10%
+  fifa_player_sum_equals_team_distance: Player distances add up to the team total
+  goals_equal_official_score: Goals match the official score in every match
+  no_empty_tables: No table is empty
+  no_personal_columns: No names, birth dates or body measurements
+  primary_keys_unique: No duplicate records
+  shot_ranges: Shot positions and values are possible
+  two_teams_per_match: Every match has exactly two teams
+  xg_is_calibrated: Expected goals match real goals within 5%
+checks_links: [{t: Quality checks, u: src/perfreview/quality.py}, {t: Tests, u: tests}]
+models_title: How the models were tested
+models_text: >-
+  Every model was tested on matches it had not seen, and none was trained on Canada's shots. In the score below, 1.0 is
+  perfect and 0.5 is a coin toss.
+models_head: [Model, Question, Shots, Score, Predicted, Actual]
+models_rows:
+  - {k: statsbomb_xg, n: StatsBomb xG, q: "How good was the chance?"}
+  - {k: own_xg, n: "This project's xG", q: "Does a second opinion agree?"}
+  - {k: on_target, n: Accuracy model, q: "Would others have hit the target?"}
+  - {k: post_shot_xg, n: Post-shot model, q: "How hard was it to save?"}
+models_note: >-
+  StatsBomb's own xG model is slightly better than this project's, so the review uses theirs. The main finding, that about
+  {{ pct(j.both.share_before_keeper) }} of the gap appears before the keeper is involved, also holds with two other model
+  types: {{ pct(r.robustness.random_forest) }} and {{ pct(r.robustness.logistic) }}.
+cloud_title: Ready for the cloud, not yet proven there
+cloud_text: >-
+  The same code is set up for Azure SQL Database. A script creates the database in Canada with no passwords, one allowed network
+  address and a hard stop at the free limit. The SQL has been checked for syntax, but none of this has run on live Azure yet.
+cloud_links: [{t: Azure script, u: infra/azure/deploy.ps1}, {t: Access roles, u: infra/azure/roles.sql}]
+safe_title: Security, privacy and data rights
+safe:
+  - {h: No passwords, t: "The Azure setup uses short-lived Microsoft sign-in tokens. Password sign-in is switched off."}
+  - {h: Least access, t: "Separate roles for the administrator, the loader and the report reader, plus one allowed network address."}
+  - {h: No player names, t: "Names are used once, in memory, to match club records. Only team totals and charts are published."}
+  - {h: Provider terms respected, t: "StatsBomb does not allow its data to be passed on, so single-shot data stays out of the public code."}
+  - {h: A check that blocks personal data, t: "A load is rejected if it contains a name, birth date or body measurement."}
+  - {h: A closed page, t: "These pages load nothing from outside, set no cookies and have no trackers."}
+safe_links: [{t: Governance document, u: GOVERNANCE.md}]
+next_title: What would come next
+next_text: With internal data and more time, these are the first things I would add.
+next:
+  - One shared identifier for every player, because every other join depends on it.
+  - Training, fitness and wellness data, with player consent and its own access list.
+  - Automatic runs around camps and match days, with an alert when a check fails.
+fabric:
+  h: With Microsoft Fabric, the review would be interactive
+  t: >-
+    In Fabric I would publish it as a report with slicers for tournament, year, men's or women's team, and opponent, so staff
+    could answer their own questions. I don't have a Fabric licence available, so the HTML page is a sample of the content.
+ai_title: How AI was used, and what the checks caught
+ai:
+  - >-
+    I chose the question, the sources and the direction, and I answer for the result. An AI assistant, Claude by Anthropic,
+    wrote most of the code, ran the analysis and drafted the text, including the French.
+  - "AI makes mistakes that look finished. Three that were caught and fixed while building this:"
+ai_caught:
+  - "Two source descriptions were cut off mid-sentence. A test comparing the English and French pages found it."
+  - "Rebuilding from a clean copy gave a different data fingerprint. The club data service changes its last decimals from call to call, so those values are now rounded."
+  - "Early progressive pass counts included corners and free kicks. The definition was tightened to open play, and the counts dropped."
+ai_end: >-
+  The pages also refuse to build if the data stops supporting their main claims.
+foot: >-
+  By Robert Routledge. An independent portfolio project, not affiliated with or endorsed by Canada Soccer, FIFA or any
+  data provider. Non-commercial use only.
+code: See the code
+data_by: Match data provided by
+data_updated: Data loaded {{ loaded }}

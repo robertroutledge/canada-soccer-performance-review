@@ -1,0 +1,115 @@
+{% include '_head.html.j2' %}
+<body>
+<header class="hero">
+<div class="wrap">
+  {% include '_bar.html.j2' %}
+  <h1>{{ c.h1 }}</h1>
+  <p class="lede">{{ c.lede }}</p>
+  <div class="mapname"><b>{{ c.map_title }}</b>
+    <span class="key"><i class="shot goal"></i>{{ c.map_goal }}</span>
+    <span class="key"><i class="shot saved"></i>{{ c.map_saved }}</span>
+    <span class="key"><i class="shot missed"></i>{{ c.map_missed }}</span></div>
+  <div class="panels">
+  {% for g, name, scope in (('male', c.men, c.men_scope), ('female', c.women, c.women_scope)) %}
+    <div class="panel">
+      <div class="mouth" style="aspect-ratio:{{ goal.aspect|round(3) }}" role="img" aria-label="{{ name }}: {{ j[g].shots }} {{ c.table_shots|lower }}, {{ j[g].on_target }} {{ c.table_on|lower }}, {{ j[g].goals }} {{ c.unit_goals }}">
+        <div class="frame" style="left:{{ goal.left|round(2) }}%;width:{{ goal.width|round(2) }}%;height:{{ goal.height|round(2) }}%"></div>
+        {% for d in map[g] %}<i class="shot {{ d.kind }}" style="left:{{ d.x }}%;top:{{ d.y }}%"></i>{% endfor %}
+
+      </div>
+      <p><b>{{ name }}</b> · {{ scope }}</p>
+    </div>
+  {% endfor %}
+  </div>
+  <p class="fine">{{ c.map_note }}</p>
+</div>
+</header>
+<main>
+<section class="wrap">
+  <h2>{{ c.short_title }}</h2>
+  <div class="answers">
+  {% for s in c.short %}
+    <div><h3>{{ s.q }}</h3><div class="big">{{ s.a }}</div><p>{{ s.t }}</p></div>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="wrap split">
+  <div><h2>{{ c.steps_title }}</h2><p>{{ c.steps_text }}</p></div>
+  <div class="figure">
+  {% for g, name in (('male', c.men), ('female', c.women)) %}
+    <div class="group"><h3>{{ name }}</h3>
+    {% for label, value, digits in ((c.step_1, j[g].xg, 1), (c.step_2, j[g].post_shot_xg, 1), (c.step_3, j[g].goals, 0)) %}
+      <div class="row"><span>{{ label }}</span><div class="track"><div class="fill{{ ' on' if loop.last }}" style="width:{{ (82 * value / 10.5)|round(1) }}%"></div><b>{{ n(value, digits) }}</b></div></div>
+    {% endfor %}
+    </div>
+  {% endfor %}
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>{{ c.rare_title }}</h2>
+  <p style="margin-top:16px">{{ c.rare_text }}</p>
+  <div class="figure">
+  {% for g, name in (('male', c.men), ('female', c.women)) %}
+    <div class="group"><h3>{{ name }}</h3>
+    <div class="strip" role="img" aria-label="{{ name }}. {{ c.rare_title }}">
+    {% for d in swarm[g] if d.is_team %}<div class="flag" style="left:{{ d.x_pos }}%"><b>{{ d.team }} {{ signed(d.gap_points) }}</b></div>{% endfor %}
+
+    {% for d in swarm[g] %}<i class="dot{{ ' on' if d.is_team }}" style="left:{{ d.x_pos }}%;top:{{ 50 + 11 * d.level }}%" data-tip="{{ d.team }}: {{ signed(d.gap_points) }}"></i>{% endfor %}
+
+    </div>
+    <div class="ends"><span>← {{ c.rare_axis_low }}</span><span>{{ c.rare_zero }}</span><span>{{ c.rare_axis_high }} →</span></div></div>
+  {% endfor %}
+    <details><summary>{{ c.table_toggle }}</summary><div class="scroll" tabindex="0"><table>
+      <thead><tr><th scope="col">{{ c.team }}</th><th scope="col">{{ c.table_shots }}</th><th scope="col">{{ c.table_on }}</th><th scope="col">{{ c.table_exp }}</th><th scope="col">{{ c.table_gap }}</th></tr></thead>
+      <tbody>{% for a in r.accuracy %}<tr><th scope="row">{{ a.team }} ({{ (c.men if a.gender == 'male' else c.women)|lower }})</th><td>{{ a.shots }}</td><td>{{ a.on_target }}</td><td>{{ n(a.expected, 1) }}</td><td>{{ signed(a.gap_points) }}</td></tr>{% endfor %}</tbody>
+    </table></div></details>
+  </div>
+  <p style="margin-top:18px">{{ c.rare_caution }}</p>
+</section>
+
+<section class="wrap split">
+  <div><h2>{{ c.club_title }}</h2><p>{{ c.club_text }}</p></div>
+  <div class="figure">
+  {% for g, name in (('male', c.men), ('female', c.women)) %}
+    <div class="group"><h3>{{ name }}</h3>
+      <div class="row"><span>{{ c.club_a }}</span><div class="track"><div class="fill" style="width:{{ (82 * club[g].shooters_ratio / 1.12)|round(1) }}%"></div><b>{{ n(club[g].shooters_ratio, 2) }}</b></div></div>
+      <div class="row"><span>{{ c.club_b }}</span><div class="track"><div class="fill on" style="width:{{ (82 * j[g].goals / j[g].xg / 1.12)|round(1) }}%"></div><b>{{ n(j[g].goals / j[g].xg, 2) }}</b></div></div>
+    </div>
+  {% endfor %}
+    <p class="fine" style="margin:18px 0 0">{{ c.club_note }}</p>
+  </div>
+</section>
+
+<section class="wrap split">
+  <div><h2>{{ c.check_title }}</h2><p>{{ c.check_text }}</p></div>
+  <div class="figure"><div class="scroll"><table>
+    <thead><tr>{% for h in c.check_head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for key, label in c.check_rows.items() %}<tr><th scope="row">{{ label }}</th><td>{{ f[key].matches }}</td><td>{{ f[key].attempts }}</td><td>{{ pct(f[key].on_target_rate) }}</td><td>{{ f[key].goals }}</td><td>{{ n(f[key].xg, 1) if f[key].xg is not none else '–' }}</td></tr>{% endfor %}</tbody>
+  </table></div><p class="fine" style="margin:14px 0 0">{{ c.check_note }}</p></div>
+</section>
+
+<section class="wrap">
+  <h2>{{ c.effort_title }}</h2>
+  <div class="numbers">{% for e in c.effort %}<div><div class="big">{{ e.v }}</div><p>{{ e.t }}</p></div>{% endfor %}</div>
+  <p>{{ c.effort_text }}</p>
+</section>
+
+<section class="wrap">
+  <h2>{{ c.limits_title }}</h2>
+  <ul class="plain">{% for l in c.limits %}<li>{{ l }}</li>{% endfor %}</ul>
+</section>
+
+<section class="wrap">
+  <h2>{{ c.sources_title }}</h2>
+  <ul class="sources">{% for s in c.sources %}<li><a href="{{ s.u }}">{{ s.n }}</a><span>{{ s.t }}</span></li>{% endfor %}</ul>
+  <div class="note"><h3>{{ c.build.h }}</h3><p>{{ c.build.t }}</p><p class="go"><a href="{{ c.build.file }}">{{ c.build.link }}</a></p></div>
+</section>
+
+<section class="wrap"><div class="ai">
+  <h2>{{ c.ai_title }}</h2>
+  {% for t in c.ai %}<p>{{ t }}</p>{% endfor %}
+</div></section>
+</main>
+{% include '_foot.html.j2' %}

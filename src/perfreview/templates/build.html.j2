@@ -1,0 +1,74 @@
+{% macro code(links) %}<p class="links"><span>{{ c.see }}</span>{% for e in links %}<a href="{{ repo ~ '/blob/main/' ~ e.u }}">{{ e.t }}</a>{% endfor %}</p>{% endmacro %}
+{% include '_head.html.j2' %}
+<body>
+<header class="hero"><div class="wrap">
+  {% include '_bar.html.j2' %}
+  <h1>{{ c.h1 }}</h1>
+  <p class="lede">{{ c.lede }}</p>
+</div></header>
+<main>
+<section class="wrap">
+  <h2>{{ c.flow_title }}</h2>
+  <ol class="flow">{% for s in c.flow %}<li><b>{{ s.h }}</b>{{ s.t }}</li>{% endfor %}</ol>
+  <p>{{ c.flow_text }}</p>
+  {{ code(c.flow_links) }}
+</section>
+
+<section class="wrap">
+  <h2>{{ c.join_title }}</h2>
+  <p style="margin-top:14px">{{ c.join_text }}</p>
+  <div class="figure"><table class="words"><thead><tr>{% for h in c.join_head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for s in c.join %}<tr><th scope="row">{{ s.a }}</th><td>{{ s.b }}</td><td>{{ s.c }}</td></tr>{% endfor %}</tbody></table></div>
+  {{ code(c.join_links) }}
+</section>
+
+<section class="wrap">
+  <h2>{{ c.method_title }}</h2>
+  <p style="margin-top:14px">{{ c.method_text }}</p>
+  <div class="cards">{% for s in c.method %}<div><h3>{{ s.h }}</h3><p>{{ s.t }}</p></div>{% endfor %}</div>
+  {{ code(c.method_links) }}
+</section>
+
+<section class="wrap">
+  <h2>{{ c.checks_title }}</h2>
+  <p style="margin-top:14px">{{ c.checks_text }}</p>
+  <div class="figure"><table class="words"><thead><tr>{% for h in c.checks_head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for q in r.quality|sort(attribute='passed') %}<tr><td>{{ c.check_names[q.check_name] }}</td><td>{{ c.severity[q.severity] }}</td><td>{% if q.passed %}{{ c.outcome.pass }}{% else %}<b>{{ c.outcome.fail }}</b>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+  {{ code(c.checks_links) }}
+</section>
+
+<section class="wrap">
+  <h2>{{ c.models_title }}</h2>
+  <p style="margin-top:14px">{{ c.models_text }}</p>
+  <div class="figure"><div class="scroll" tabindex="0"><table><thead><tr>{% for h in c.models_head %}<th scope="col"{% if loop.index == 2 %} class="t"{% endif %}>{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for m in c.models_rows %}<tr><th scope="row">{{ m.n }}</th><td class="t">{{ m.q }}</td><td>{{ n(models[m.k].shots, 0) }}</td><td>{{ n(models[m.k].auc, 2) }}</td><td>{{ n(models[m.k].predicted, 0) }}</td><td>{{ n(models[m.k].actual, 0) }}</td></tr>{% endfor %}</tbody></table></div></div>
+  <p>{{ c.models_note }}</p>
+</section>
+
+<section class="wrap">
+  <h2>{{ c.cloud_title }}</h2>
+  <p style="margin-top:14px">{{ c.cloud_text }}</p>
+  {{ code(c.cloud_links) }}
+</section>
+
+<section class="wrap">
+  <h2>{{ c.safe_title }}</h2>
+  <div class="cards">{% for s in c.safe %}<div><h3>{{ s.h }}</h3><p>{{ s.t }}</p></div>{% endfor %}</div>
+  {{ code(c.safe_links) }}
+</section>
+
+<section class="wrap">
+  <h2>{{ c.next_title }}</h2>
+  <p style="margin-top:14px">{{ c.next_text }}</p>
+  <ul class="plain">{% for t in c.next %}<li>{{ t }}</li>{% endfor %}</ul>
+  <div class="note"><h3>{{ c.fabric.h }}</h3><p>{{ c.fabric.t }}</p></div>
+</section>
+
+<section class="wrap"><div class="ai">
+  <h2>{{ c.ai_title }}</h2>
+  {% for t in c.ai %}<p>{{ t }}</p>{% endfor %}
+  <ul class="plain">{% for t in c.ai_caught %}<li>{{ t }}</li>{% endfor %}</ul>
+  <p style="margin-top:14px">{{ c.ai_end }}</p>
+</div></section>
+</main>
+{% include '_foot.html.j2' %}

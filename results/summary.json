@@ -1,0 +1,1367 @@
+{
+ "team": "Canada",
+ "simulations": 100000,
+ "models": {
+  "own_xg": {
+   "shots": 11931,
+   "auc": 0.7834,
+   "log_loss": 0.2542,
+   "predicted": 1093.0593,
+   "actual": 1092
+  },
+  "on_target": {
+   "shots": 11931,
+   "auc": 0.6701,
+   "log_loss": 0.5786,
+   "predicted": 3746.3477,
+   "actual": 3746
+  },
+  "post_shot_xg": {
+   "shots": 3746,
+   "auc": 0.8541,
+   "log_loss": 0.419,
+   "predicted": 1090.02,
+   "actual": 1092
+  },
+  "statsbomb_xg": {
+   "shots": 11931,
+   "auc": 0.8012,
+   "log_loss": 0.2474,
+   "predicted": 1098.5853,
+   "actual": 1092
+  }
+ },
+ "matches_total": 492,
+ "shots_total": 12321,
+ "journey": {
+  "both": {
+   "shots": 200,
+   "xg": 18.9563,
+   "own_xg": 19.1649,
+   "post_shot_xg": 12.7243,
+   "goals": 10,
+   "lost_before_keeper": 6.232,
+   "lost_at_keeper": 2.7243,
+   "share_before_keeper": 0.6958,
+   "on_target": 47,
+   "expected_on_target": 63.4952,
+   "p_goals_or_fewer": 0.0096,
+   "p_goals_or_fewer_own_xg": 0.0086,
+   "p_on_target_or_fewer": 0.0049
+  },
+  "male": {
+   "shots": 97,
+   "xg": 10.0874,
+   "own_xg": 10.5871,
+   "post_shot_xg": 6.2991,
+   "goals": 5,
+   "lost_before_keeper": 3.7884,
+   "lost_at_keeper": 1.2991,
+   "share_before_keeper": 0.7446,
+   "on_target": 23,
+   "expected_on_target": 30.9782,
+   "p_goals_or_fewer": 0.0431,
+   "p_goals_or_fewer_own_xg": 0.0302,
+   "p_on_target_or_fewer": 0.0431
+  },
+  "female": {
+   "shots": 103,
+   "xg": 8.8689,
+   "own_xg": 8.5778,
+   "post_shot_xg": 6.4252,
+   "goals": 5,
+   "lost_before_keeper": 2.4436,
+   "lost_at_keeper": 1.4252,
+   "share_before_keeper": 0.6316,
+   "on_target": 24,
+   "expected_on_target": 32.517,
+   "p_goals_or_fewer": 0.095,
+   "p_goals_or_fewer_own_xg": 0.1109,
+   "p_on_target_or_fewer": 0.0355
+  }
+ },
+ "profiles": {
+  "male": {
+   "canada": {
+    "shots": 97,
+    "xg": 10.0874,
+    "goals": 5,
+    "xg_per_shot": 0.104,
+    "on_target": 23,
+    "on_target_rate": 0.2371,
+    "blocked_rate": 0.2887,
+    "wide_rate": 0.4639,
+    "outside_box_rate": 0.3093,
+    "under_pressure_rate": 0.2371,
+    "distance": 17.1409,
+    "header_rate": 0.1753
+   },
+   "opponents": {
+    "shots": 103,
+    "xg": 12.4681,
+    "goals": 14,
+    "xg_per_shot": 0.121,
+    "on_target": 42,
+    "on_target_rate": 0.4078,
+    "blocked_rate": 0.2233,
+    "wide_rate": 0.3689,
+    "outside_box_rate": 0.3301,
+    "under_pressure_rate": 0.2039,
+    "distance": 18.9257,
+    "header_rate": 0.1359
+   },
+   "benchmark": {
+    "shots": 7412,
+    "xg": 676.4714,
+    "goals": 663,
+    "xg_per_shot": 0.0913,
+    "on_target": 2302,
+    "on_target_rate": 0.3106,
+    "blocked_rate": 0.2743,
+    "wide_rate": 0.3954,
+    "outside_box_rate": 0.3957,
+    "under_pressure_rate": 0.2464,
+    "distance": 18.9889,
+    "header_rate": 0.1825
+   }
+  },
+  "female": {
+   "canada": {
+    "shots": 103,
+    "xg": 8.8689,
+    "goals": 5,
+    "xg_per_shot": 0.0861,
+    "on_target": 24,
+    "on_target_rate": 0.233,
+    "blocked_rate": 0.3398,
+    "wide_rate": 0.3883,
+    "outside_box_rate": 0.4272,
+    "under_pressure_rate": 0.3592,
+    "distance": 18.6373,
+    "header_rate": 0.233
+   },
+   "opponents": {
+    "shots": 56,
+    "xg": 6.26,
+    "goals": 7,
+    "xg_per_shot": 0.1118,
+    "on_target": 16,
+    "on_target_rate": 0.2857,
+    "blocked_rate": 0.25,
+    "wide_rate": 0.4286,
+    "outside_box_rate": 0.375,
+    "under_pressure_rate": 0.3571,
+    "distance": 18.1913,
+    "header_rate": 0.1786
+   },
+   "benchmark": {
+    "shots": 4519,
+    "xg": 422.1139,
+    "goals": 429,
+    "xg_per_shot": 0.0934,
+    "on_target": 1444,
+    "on_target_rate": 0.3195,
+    "blocked_rate": 0.2631,
+    "wide_rate": 0.3895,
+    "outside_box_rate": 0.3448,
+    "under_pressure_rate": 0.3043,
+    "distance": 17.9215,
+    "header_rate": 0.1983
+   }
+  }
+ },
+ "volume": {
+  "male": {
+   "canada": {
+    "progressive_passes": 232,
+    "progressive_carries": 153,
+    "box_entries": 131,
+    "pressures": 1346
+   },
+   "opponents": {
+    "progressive_passes": 170,
+    "progressive_carries": 111,
+    "box_entries": 113,
+    "pressures": 1315
+   }
+  },
+  "female": {
+   "canada": {
+    "progressive_passes": 249,
+    "progressive_carries": 100,
+    "box_entries": 88,
+    "pressures": 993
+   },
+   "opponents": {
+    "progressive_passes": 83,
+    "progressive_carries": 61,
+    "box_entries": 51,
+    "pressures": 1377
+   }
+  }
+ },
+ "penalties": {
+  "taken": 3,
+  "scored": 0,
+  "xg": 2.3505
+ },
+ "own_goals_for": 2,
+ "accuracy": [
+  {
+   "gender": "male",
+   "team": "DR Congo",
+   "shots": 90,
+   "xg": 9.8202,
+   "goals": 5,
+   "on_target": 19,
+   "expected": 28.1968,
+   "score": -2.2056,
+   "gap_points": -10.2186,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Iran",
+   "shots": 54,
+   "xg": 4.9644,
+   "goals": 3,
+   "on_target": 12,
+   "expected": 17.0445,
+   "score": -1.5502,
+   "gap_points": -9.3416,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Canada",
+   "shots": 103,
+   "xg": 8.8689,
+   "goals": 5,
+   "on_target": 24,
+   "expected": 32.517,
+   "score": -1.887,
+   "gap_points": -8.269,
+   "is_team": 1
+  },
+  {
+   "gender": "male",
+   "team": "Canada",
+   "shots": 97,
+   "xg": 10.0874,
+   "goals": 5,
+   "on_target": 23,
+   "expected": 30.9782,
+   "score": -1.8117,
+   "gap_points": -8.2249,
+   "is_team": 1
+  },
+  {
+   "gender": "male",
+   "team": "Venezuela",
+   "shots": 55,
+   "xg": 4.5766,
+   "goals": 6,
+   "on_target": 12,
+   "expected": 16.5107,
+   "score": -1.3766,
+   "gap_points": -8.2014,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Iceland",
+   "shots": 71,
+   "xg": 7.0025,
+   "goals": 4,
+   "on_target": 14,
+   "expected": 19.6073,
+   "score": -1.5709,
+   "gap_points": -7.8975,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Serbia",
+   "shots": 93,
+   "xg": 9.22,
+   "goals": 8,
+   "on_target": 21,
+   "expected": 27.3875,
+   "score": -1.527,
+   "gap_points": -6.8683,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Nigeria",
+   "shots": 117,
+   "xg": 10.7839,
+   "goals": 7,
+   "on_target": 29,
+   "expected": 36.6553,
+   "score": -1.5881,
+   "gap_points": -6.543,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "South Korea",
+   "shots": 71,
+   "xg": 6.0321,
+   "goals": 2,
+   "on_target": 18,
+   "expected": 22.5147,
+   "score": -1.1999,
+   "gap_points": -6.3588,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Scotland",
+   "shots": 58,
+   "xg": 4.5955,
+   "goals": 2,
+   "on_target": 11,
+   "expected": 14.6721,
+   "score": -1.1504,
+   "gap_points": -6.3312,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Nigeria",
+   "shots": 83,
+   "xg": 5.9588,
+   "goals": 4,
+   "on_target": 17,
+   "expected": 22.0896,
+   "score": -1.3226,
+   "gap_points": -6.132,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Egypt",
+   "shots": 99,
+   "xg": 6.9051,
+   "goals": 6,
+   "on_target": 24,
+   "expected": 29.8058,
+   "score": -1.3163,
+   "gap_points": -5.8645,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Cape Verde",
+   "shots": 74,
+   "xg": 6.0242,
+   "goals": 7,
+   "on_target": 18,
+   "expected": 21.7392,
+   "score": -1.0048,
+   "gap_points": -5.053,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "China",
+   "shots": 61,
+   "xg": 3.4537,
+   "goals": 1,
+   "on_target": 15,
+   "expected": 17.6235,
+   "score": -0.766,
+   "gap_points": -4.3009,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Poland",
+   "shots": 138,
+   "xg": 12.6382,
+   "goals": 10,
+   "on_target": 36,
+   "expected": 41.934,
+   "score": -1.1448,
+   "gap_points": -4.3,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Slovakia",
+   "shots": 74,
+   "xg": 4.8499,
+   "goals": 5,
+   "on_target": 18,
+   "expected": 20.8279,
+   "score": -0.7558,
+   "gap_points": -3.8215,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Germany",
+   "shots": 305,
+   "xg": 31.609,
+   "goals": 33,
+   "on_target": 93,
+   "expected": 103.6196,
+   "score": -1.3498,
+   "gap_points": -3.4818,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Tunisia",
+   "shots": 94,
+   "xg": 9.0317,
+   "goals": 6,
+   "on_target": 25,
+   "expected": 28.2207,
+   "score": -0.7601,
+   "gap_points": -3.4263,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "New Zealand",
+   "shots": 58,
+   "xg": 4.5174,
+   "goals": 1,
+   "on_target": 14,
+   "expected": 15.9708,
+   "score": -0.6081,
+   "gap_points": -3.398,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Italy",
+   "shots": 171,
+   "xg": 13.4098,
+   "goals": 15,
+   "on_target": 48,
+   "expected": 53.7821,
+   "score": -0.9846,
+   "gap_points": -3.3814,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Saudi Arabia",
+   "shots": 62,
+   "xg": 3.9192,
+   "goals": 4,
+   "on_target": 15,
+   "expected": 17.0485,
+   "score": -0.6027,
+   "gap_points": -3.304,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Jamaica",
+   "shots": 66,
+   "xg": 3.6068,
+   "goals": 2,
+   "on_target": 16,
+   "expected": 18.0084,
+   "score": -0.5703,
+   "gap_points": -3.043,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Netherlands",
+   "shots": 177,
+   "xg": 20.354,
+   "goals": 26,
+   "on_target": 55,
+   "expected": 60.0871,
+   "score": -0.8463,
+   "gap_points": -2.8741,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Morocco",
+   "shots": 158,
+   "xg": 16.2138,
+   "goals": 13,
+   "on_target": 47,
+   "expected": 51.5216,
+   "score": -0.802,
+   "gap_points": -2.8617,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Mali",
+   "shots": 63,
+   "xg": 5.0683,
+   "goals": 5,
+   "on_target": 17,
+   "expected": 18.6327,
+   "score": -0.4769,
+   "gap_points": -2.5915,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Australia",
+   "shots": 58,
+   "xg": 4.0327,
+   "goals": 3,
+   "on_target": 15,
+   "expected": 16.4655,
+   "score": -0.44,
+   "gap_points": -2.5267,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Sweden",
+   "shots": 96,
+   "xg": 9.3685,
+   "goals": 7,
+   "on_target": 29,
+   "expected": 30.9588,
+   "score": -0.4456,
+   "gap_points": -2.0404,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Mexico",
+   "shots": 159,
+   "xg": 11.013,
+   "goals": 5,
+   "on_target": 44,
+   "expected": 47.1049,
+   "score": -0.5579,
+   "gap_points": -1.9528,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Ivory Coast",
+   "shots": 96,
+   "xg": 6.8216,
+   "goals": 7,
+   "on_target": 25,
+   "expected": 26.6646,
+   "score": -0.3908,
+   "gap_points": -1.734,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Ecuador",
+   "shots": 77,
+   "xg": 6.252,
+   "goals": 6,
+   "on_target": 21,
+   "expected": 22.2964,
+   "score": -0.3428,
+   "gap_points": -1.6837,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Senegal",
+   "shots": 122,
+   "xg": 12.3706,
+   "goals": 16,
+   "on_target": 37,
+   "expected": 38.8919,
+   "score": -0.3886,
+   "gap_points": -1.5507,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "France",
+   "shots": 331,
+   "xg": 29.6191,
+   "goals": 29,
+   "on_target": 99,
+   "expected": 103.5144,
+   "score": -0.559,
+   "gap_points": -1.3639,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Japan",
+   "shots": 134,
+   "xg": 13.1397,
+   "goals": 15,
+   "on_target": 46,
+   "expected": 47.7265,
+   "score": -0.3259,
+   "gap_points": -1.2885,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Wales",
+   "shots": 61,
+   "xg": 4.9411,
+   "goals": 3,
+   "on_target": 17,
+   "expected": 17.782,
+   "score": -0.2286,
+   "gap_points": -1.2819,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Spain",
+   "shots": 451,
+   "xg": 41.1756,
+   "goals": 41,
+   "on_target": 140,
+   "expected": 144.8335,
+   "score": -0.5107,
+   "gap_points": -1.0717,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Angola",
+   "shots": 53,
+   "xg": 5.8827,
+   "goals": 8,
+   "on_target": 17,
+   "expected": 17.5085,
+   "score": -0.1556,
+   "gap_points": -0.9594,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Brazil",
+   "shots": 110,
+   "xg": 10.0779,
+   "goals": 10,
+   "on_target": 35,
+   "expected": 35.8997,
+   "score": -0.1917,
+   "gap_points": -0.8179,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Portugal",
+   "shots": 255,
+   "xg": 22.9811,
+   "goals": 22,
+   "on_target": 75,
+   "expected": 76.9548,
+   "score": -0.2799,
+   "gap_points": -0.7666,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Russia",
+   "shots": 73,
+   "xg": 5.9605,
+   "goals": 10,
+   "on_target": 23,
+   "expected": 23.527,
+   "score": -0.1363,
+   "gap_points": -0.7219,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Croatia",
+   "shots": 273,
+   "xg": 26.134,
+   "goals": 28,
+   "on_target": 84,
+   "expected": 85.0245,
+   "score": -0.1396,
+   "gap_points": -0.3753,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Belgium",
+   "shots": 51,
+   "xg": 4.7829,
+   "goals": 6,
+   "on_target": 17,
+   "expected": 17.1674,
+   "score": -0.0511,
+   "gap_points": -0.3282,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Portugal",
+   "shots": 102,
+   "xg": 9.766,
+   "goals": 7,
+   "on_target": 33,
+   "expected": 33.2846,
+   "score": -0.0633,
+   "gap_points": -0.279,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Australia",
+   "shots": 153,
+   "xg": 16.3819,
+   "goals": 16,
+   "on_target": 48,
+   "expected": 48.1104,
+   "score": -0.0205,
+   "gap_points": -0.0721,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Uruguay",
+   "shots": 181,
+   "xg": 18.5253,
+   "goals": 19,
+   "on_target": 59,
+   "expected": 59.0235,
+   "score": -0.0039,
+   "gap_points": -0.013,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "France",
+   "shots": 353,
+   "xg": 33.28,
+   "goals": 35,
+   "on_target": 111,
+   "expected": 110.2518,
+   "score": 0.0907,
+   "gap_points": 0.212,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Belgium",
+   "shots": 242,
+   "xg": 24.858,
+   "goals": 24,
+   "on_target": 83,
+   "expected": 82.3464,
+   "score": 0.093,
+   "gap_points": 0.2701,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Denmark",
+   "shots": 107,
+   "xg": 9.6005,
+   "goals": 6,
+   "on_target": 36,
+   "expected": 35.5961,
+   "score": 0.0864,
+   "gap_points": 0.3775,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Netherlands",
+   "shots": 253,
+   "xg": 25.4976,
+   "goals": 33,
+   "on_target": 89,
+   "expected": 87.9357,
+   "score": 0.1469,
+   "gap_points": 0.4207,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Colombia",
+   "shots": 117,
+   "xg": 10.3106,
+   "goals": 15,
+   "on_target": 36,
+   "expected": 35.4699,
+   "score": 0.1112,
+   "gap_points": 0.4531,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Norway",
+   "shots": 200,
+   "xg": 17.5811,
+   "goals": 18,
+   "on_target": 64,
+   "expected": 62.8974,
+   "score": 0.1749,
+   "gap_points": 0.5513,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Panama",
+   "shots": 74,
+   "xg": 5.6184,
+   "goals": 7,
+   "on_target": 23,
+   "expected": 22.5266,
+   "score": 0.1237,
+   "gap_points": 0.6397,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Germany",
+   "shots": 283,
+   "xg": 27.0422,
+   "goals": 20,
+   "on_target": 92,
+   "expected": 89.9711,
+   "score": 0.2706,
+   "gap_points": 0.7169,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Turkey",
+   "shots": 113,
+   "xg": 9.1711,
+   "goals": 9,
+   "on_target": 33,
+   "expected": 32.0239,
+   "score": 0.2116,
+   "gap_points": 0.8638,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Sweden",
+   "shots": 337,
+   "xg": 37.1179,
+   "goals": 38,
+   "on_target": 113,
+   "expected": 110.0006,
+   "score": 0.3676,
+   "gap_points": 0.89,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Spain",
+   "shots": 357,
+   "xg": 35.8302,
+   "goals": 38,
+   "on_target": 122,
+   "expected": 118.3347,
+   "score": 0.4298,
+   "gap_points": 1.0267,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "United States",
+   "shots": 80,
+   "xg": 7.7285,
+   "goals": 6,
+   "on_target": 26,
+   "expected": 25.1651,
+   "score": 0.2097,
+   "gap_points": 1.0436,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Switzerland",
+   "shots": 217,
+   "xg": 20.9943,
+   "goals": 26,
+   "on_target": 69,
+   "expected": 66.6991,
+   "score": 0.3565,
+   "gap_points": 1.0603,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Colombia",
+   "shots": 62,
+   "xg": 3.3571,
+   "goals": 5,
+   "on_target": 18,
+   "expected": 17.2886,
+   "score": 0.2089,
+   "gap_points": 1.1474,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "England",
+   "shots": 293,
+   "xg": 29.7644,
+   "goals": 38,
+   "on_target": 97,
+   "expected": 91.7613,
+   "score": 0.6912,
+   "gap_points": 1.788,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Japan",
+   "shots": 87,
+   "xg": 8.3533,
+   "goals": 10,
+   "on_target": 29,
+   "expected": 27.2505,
+   "score": 0.4195,
+   "gap_points": 2.0109,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Mauritania",
+   "shots": 51,
+   "xg": 3.7323,
+   "goals": 3,
+   "on_target": 16,
+   "expected": 14.9739,
+   "score": 0.3308,
+   "gap_points": 2.0119,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "England",
+   "shots": 386,
+   "xg": 46.4174,
+   "goals": 59,
+   "on_target": 142,
+   "expected": 134.0526,
+   "score": 0.8998,
+   "gap_points": 2.0589,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "United States",
+   "shots": 211,
+   "xg": 20.4646,
+   "goals": 26,
+   "on_target": 75,
+   "expected": 70.5145,
+   "score": 0.6851,
+   "gap_points": 2.1258,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Switzerland",
+   "shots": 107,
+   "xg": 8.9516,
+   "goals": 9,
+   "on_target": 35,
+   "expected": 32.2701,
+   "score": 0.6019,
+   "gap_points": 2.5513,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Italy",
+   "shots": 216,
+   "xg": 19.4284,
+   "goals": 18,
+   "on_target": 73,
+   "expected": 66.6481,
+   "score": 0.981,
+   "gap_points": 2.9407,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Cameroon",
+   "shots": 65,
+   "xg": 5.8623,
+   "goals": 8,
+   "on_target": 22,
+   "expected": 20.0496,
+   "score": 0.5498,
+   "gap_points": 3.0006,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Ukraine",
+   "shots": 90,
+   "xg": 8.1272,
+   "goals": 8,
+   "on_target": 32,
+   "expected": 29.0117,
+   "score": 0.7029,
+   "gap_points": 3.3203,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Denmark",
+   "shots": 218,
+   "xg": 18.8986,
+   "goals": 18,
+   "on_target": 76,
+   "expected": 68.2455,
+   "score": 1.1777,
+   "gap_points": 3.5571,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Austria",
+   "shots": 102,
+   "xg": 9.7029,
+   "goals": 10,
+   "on_target": 35,
+   "expected": 31.2158,
+   "score": 0.8492,
+   "gap_points": 3.71,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Argentina",
+   "shots": 235,
+   "xg": 26.1717,
+   "goals": 26,
+   "on_target": 92,
+   "expected": 83.1661,
+   "score": 1.2675,
+   "gap_points": 3.7591,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "Austria",
+   "shots": 60,
+   "xg": 3.8037,
+   "goals": 3,
+   "on_target": 20,
+   "expected": 17.5421,
+   "score": 0.7248,
+   "gap_points": 4.0965,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Brazil",
+   "shots": 246,
+   "xg": 26.815,
+   "goals": 19,
+   "on_target": 95,
+   "expected": 83.9773,
+   "score": 1.5551,
+   "gap_points": 4.4808,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Hungary",
+   "shots": 50,
+   "xg": 4.7401,
+   "goals": 5,
+   "on_target": 18,
+   "expected": 15.52,
+   "score": 0.793,
+   "gap_points": 4.96,
+   "is_team": 0
+  },
+  {
+   "gender": "female",
+   "team": "South Africa",
+   "shots": 66,
+   "xg": 6.229,
+   "goals": 6,
+   "on_target": 25,
+   "expected": 21.3577,
+   "score": 1.0152,
+   "gap_points": 5.5186,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "South Korea",
+   "shots": 82,
+   "xg": 6.6154,
+   "goals": 8,
+   "on_target": 29,
+   "expected": 24.1243,
+   "score": 1.2386,
+   "gap_points": 5.9459,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Czech Republic",
+   "shots": 99,
+   "xg": 9.3583,
+   "goals": 8,
+   "on_target": 36,
+   "expected": 28.0821,
+   "score": 1.844,
+   "gap_points": 7.9979,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "Peru",
+   "shots": 55,
+   "xg": 3.5248,
+   "goals": 2,
+   "on_target": 20,
+   "expected": 14.2816,
+   "score": 1.8351,
+   "gap_points": 10.3972,
+   "is_team": 0
+  },
+  {
+   "gender": "male",
+   "team": "South Africa",
+   "shots": 73,
+   "xg": 5.1374,
+   "goals": 5,
+   "on_target": 31,
+   "expected": 21.3441,
+   "score": 2.5919,
+   "gap_points": 13.2272,
+   "is_team": 0
+  }
+ ],
+ "accuracy_rank": {
+  "male": {
+   "rank": 3,
+   "teams": 52
+  },
+  "female": {
+   "rank": 1,
+   "teams": 26
+  }
+ },
+ "opponent_adjusted": {
+  "male": {
+   "matches": 9,
+   "elo_gap": -151.6739,
+   "actual": -0.2482,
+   "expected": -0.4641,
+   "standard_error": 0.261,
+   "correlation": 0.618,
+   "score_for": 6,
+   "score_against": 14
+  },
+  "female": {
+   "matches": 7,
+   "elo_gap": 193.6026,
+   "actual": 0.3587,
+   "expected": 0.7184,
+   "standard_error": 0.3596,
+   "correlation": 0.7702,
+   "score_for": 6,
+   "score_against": 8
+  }
+ },
+ "club": {
+  "male": {
+   "league": "MLS",
+   "nationals_shots": 4540,
+   "nationals_goals": 500,
+   "nationals_xg": 503.5,
+   "nationals_ratio": 0.993,
+   "league_ratio": 0.9865,
+   "shooters": 19,
+   "shooters_found": 15,
+   "xg_covered": 0.7102,
+   "shooters_goals": 229,
+   "shooters_xg": 210.4,
+   "shooters_ratio": 1.0884,
+   "weighted_ratio": 1.0459
+  },
+  "female": {
+   "league": "NWSL",
+   "nationals_shots": 1924,
+   "nationals_goals": 189,
+   "nationals_xg": 192.9,
+   "nationals_ratio": 0.9798,
+   "league_ratio": 0.9412,
+   "shooters": 18,
+   "shooters_found": 13,
+   "xg_covered": 0.8954,
+   "shooters_goals": 149,
+   "shooters_xg": 147.7,
+   "shooters_ratio": 1.0088,
+   "weighted_ratio": 0.9895
+  }
+ },
+ "fifa": {
+  "female_2023": {
+   "matches": 3,
+   "attempts": 41,
+   "on_target": 12,
+   "on_target_rate": 0.2927,
+   "goals": 2,
+   "xg": null,
+   "distance_km": 108.6333,
+   "distance_against_km": 109.5667,
+   "high_speed_km": 7.5358,
+   "high_speed_against_km": 7.1314,
+   "ran_further": 1,
+   "ran_faster": 3,
+   "opponents_on_target_rate": 0.3939
+  },
+  "male_2022": {
+   "matches": 3,
+   "attempts": 35,
+   "on_target": 6,
+   "on_target_rate": 0.1714,
+   "goals": 2,
+   "xg": null,
+   "distance_km": 116.4667,
+   "distance_against_km": 115.7667,
+   "high_speed_km": 10.8911,
+   "high_speed_against_km": 10.2274,
+   "ran_further": 2,
+   "ran_faster": 3,
+   "opponents_on_target_rate": 0.5172
+  },
+  "male_2026": {
+   "matches": 5,
+   "attempts": 81,
+   "on_target": 32,
+   "on_target_rate": 0.3951,
+   "goals": 9,
+   "xg": 9.01,
+   "distance_km": 114.06,
+   "distance_against_km": 105.44,
+   "high_speed_km": 9.2614,
+   "high_speed_against_km": 7.4444,
+   "ran_further": 5,
+   "ran_faster": 5,
+   "opponents_on_target_rate": 0.4444
+  },
+  "male_2026_without_qatar": {
+   "matches": 4,
+   "attempts": 48,
+   "on_target": 21,
+   "on_target_rate": 0.4375,
+   "goals": 3,
+   "xg": 5.11,
+   "distance_km": 114.775,
+   "distance_against_km": 109.1,
+   "high_speed_km": 9.7028,
+   "high_speed_against_km": 8.0557,
+   "ran_further": 4,
+   "ran_faster": 4,
+   "opponents_on_target_rate": 0.48
+  },
+  "accuracy_change_p": 0.0166
+ },
+ "robustness": {
+  "logistic": 0.7281,
+  "random_forest": 0.6486
+ },
+ "shots_to_confirm": 237,
+ "quality": [
+  {
+   "check_name": "all_fifa_reports_parsed",
+   "severity": "error",
+   "passed": 1,
+   "detail": "22 team rows from 11 reports"
+  },
+  {
+   "check_name": "columns_match_schema",
+   "severity": "error",
+   "passed": 1,
+   "detail": "All tables hold exactly the approved columns"
+  },
+  {
+   "check_name": "every_match_has_ratings",
+   "severity": "error",
+   "passed": 1,
+   "detail": "0 matches without an opponent rating"
+  },
+  {
+   "check_name": "fifa_and_statsbomb_agree_on_goals",
+   "severity": "error",
+   "passed": 1,
+   "detail": "6 matches are in both sources and every score agrees"
+  },
+  {
+   "check_name": "fifa_and_statsbomb_agree_on_passes",
+   "severity": "warning",
+   "passed": 0,
+   "detail": "Largest gap in passes 19.5%"
+  },
+  {
+   "check_name": "fifa_player_sum_equals_team_distance",
+   "severity": "error",
+   "passed": 1,
+   "detail": "Largest gap 0.05 km"
+  },
+  {
+   "check_name": "goals_equal_official_score",
+   "severity": "error",
+   "passed": 1,
+   "detail": "Shots plus own goals equal the final score in all 492 matches"
+  },
+  {
+   "check_name": "no_empty_tables",
+   "severity": "error",
+   "passed": 1,
+   "detail": "27,830 rows in 7 tables"
+  },
+  {
+   "check_name": "no_personal_columns",
+   "severity": "error",
+   "passed": 1,
+   "detail": "No names, birth dates or body measurements"
+  },
+  {
+   "check_name": "primary_keys_unique",
+   "severity": "error",
+   "passed": 1,
+   "detail": "{'sb_matches': 0, 'sb_shots': 0, 'sb_team_match': 0, 'international_results': 0, 'fifa_team_match': 0, 'club_finishing': 0, 'club_player_finishing': 0}"
+  },
+  {
+   "check_name": "shot_ranges",
+   "severity": "error",
+   "passed": 1,
+   "detail": "12,321 shots inside the pitch, xG 0 to 1"
+  },
+  {
+   "check_name": "two_teams_per_match",
+   "severity": "error",
+   "passed": 1,
+   "detail": "492 matches"
+  },
+  {
+   "check_name": "xg_is_calibrated",
+   "severity": "warning",
+   "passed": 1,
+   "detail": "1236 goals from 1266 xG (-2.4%)"
+  }
+ ],
+ "run": {
+  "run_id": "5d2d6d4a-2188-497a-9c2d-74f7e066bd61",
+  "started_at": "2026-12-31T19:27:31+00:00",
+  "finished_at": "2026-12-31T19:27:31+00:00",
+  "rows_loaded": 27830,
+  "code_version": "ed4a930ff05f9bd1b7b838ab721507968cbf24ae",
+  "source_fingerprint": "4896007eaa73bd0cec53eeed787b150dcb1221fda220ef3ca03385d9177c6a19"
+ }
+}

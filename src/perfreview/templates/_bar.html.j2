@@ -1,0 +1,2 @@
+<div class="bar"><b class="brand">{{ c.title }}</b><nav><a href="{{ (c.back if c.back is defined else c.build).file }}">{{ c.back.label if c.back is defined else c.build.nav }}</a><a href="{{ repo }}">{{ c.code }}</a><span class="langs">{% for l, label in (('en', 'English'), ('fr', 'Français')) %}{% if l == c.lang %}<b aria-current="page">{{ label }}</b>{% else %}<a href="{{ c.other.file }}" lang="{{ l }}" hreflang="{{ l }}">{{ label }}</a>{% endif %}{% endfor %}</span></nav></div>
+  <p class="kicker">{{ c.kicker }}</p>

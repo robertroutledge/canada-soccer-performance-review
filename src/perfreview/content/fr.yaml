@@ -1,0 +1,140 @@
+lang: fr
+file: fr.html
+other: {file: index.html, lang: en, label: English}
+title: "Routledge : candidature à Canada Soccer"
+description: "Une analyse indépendante de la performance des équipes nationales masculine et féminine du Canada, à partir de quatre sources de données."
+kicker: Analyse de performance indépendante · Équipes nationales masculine et féminine
+h1: Les buts manquants du Canada se sont perdus avant même l'intervention du gardien
+lede: >-
+  En {{ matches }} matchs de Coupe du monde et de Copa América, le Canada a tenté {{ j.both.shots }} tirs valant
+  environ {{ n(j.both.xg, 0) }} buts. Il en a marqué {{ j.both.goals }}. Est-ce la finition, la qualité des occasions
+  ou la chance ?
+men: Hommes
+women: Femmes
+men_scope: Coupe du monde 2022, Copa América 2024 · {{ adj.male.matches }} matchs
+women_scope: Coupes du monde 2019 et 2023 · {{ adj.female.matches }} matchs
+map_title: Où les tirs du Canada ont franchi la ligne de but
+map_goal: But
+map_saved: Arrêt
+map_missed: À côté ou sur le cadre
+map_note: >-
+  Vu du côté du tireur. Non représentés : {{ map.blocked }} tirs contrés et {{ map.hidden }} tirs largement à côté,
+  au-dessus ou trop courts. Les penaltys sont exclus : le Canada en a
+  tenté {{ pens.taken }} sans en marquer un seul.
+short_title: La réponse courte
+short:
+  - q: La qualité des occasions ?
+    a: Non
+    t: >-
+      Une occasion moyenne valait {{ n(p.male.canada.xg_per_shot, 2) }} but chez les hommes et
+      {{ n(p.female.canada.xg_per_shot, 2) }} chez les femmes. La moyenne des autres équipes est de
+      {{ n(p.male.benchmark.xg_per_shot, 2) }}, chez les hommes comme chez les femmes.
+  - q: La finition ?
+    a: Dans ces tournois, oui
+    t: >-
+      Seulement {{ j.both.on_target }} tirs ont été cadrés. D'autres équipes en auraient cadré environ
+      {{ n(j.both.expected_on_target, 0) }} dans les mêmes positions. Pourtant, les mêmes joueurs et joueuses finissent normalement en club.
+  - q: La chance ?
+    a: Sans doute en partie
+    t: >-
+      La précision des hommes est revenue à la Coupe du monde 2026. Les femmes n'ont pas disputé de Coupe du monde
+      depuis, donc la question reste ouverte pour elles.
+steps_title: L'essentiel de l'écart se creuse au moment de la frappe
+steps_text: >-
+  Chaque tir reçoit d'abord une valeur selon l'occasion (les buts attendus, ou xG). Une fois frappé, il reçoit une
+  nouvelle valeur selon sa trajectoire. Les tirs contrés ou non cadrés tombent à zéro. Environ
+  {{ pct(j.both.share_before_keeper) }} du déficit du Canada apparaît à ce moment-là, avant tout arrêt.
+step_1: Valeur des occasions
+step_2: Valeur après la frappe
+step_3: Buts marqués
+unit_goals: buts
+rare_title: Les deux équipes sont parmi les moins précises
+rare_text: >-
+  Chaque point est une équipe nationale, placée selon le nombre de tirs cadrés en plus ou en moins que prévu, pour
+  100 tirs. La prévision tient compte de la distance, de la pression, des défenseurs sur la trajectoire et de la force
+  de l'adversaire. Les Canadiennes sont dernières sur {{ rank.female.teams }} équipes, et les Canadiens
+  troisièmes en partant de la fin sur {{ rank.male.teams }}.
+rare_axis_low: Moins de tirs cadrés que prévu
+rare_axis_high: Plus que prévu
+rare_zero: Comme prévu
+rare_caution: >-
+  Si seul le hasard jouait, {{ j.both.on_target }} tirs cadrés ou moins arriveraient environ
+  {{ one_in(j.both.p_on_target_or_fewer) }}. Cet écart a été trouvé en le cherchant : c'est une piste solide, pas une preuve.
+team: Équipe
+club_title: Les mêmes joueurs et joueuses finissent normalement en club
+club_text: >-
+  Buts marqués pour chaque but attendu. Une valeur de 1 signifie une finition exactement conforme aux attentes. En
+  club, les hommes qui ont pris ces tirs ont marqué {{ club.male.shooters_goals }} buts pour
+  {{ n(club.male.shooters_xg, 0) }} attendus, et les femmes {{ club.female.shooters_goals }} pour
+  {{ n(club.female.shooters_xg, 0) }}. Cela ne plaide pas
+  pour un manque de talent devant le but.
+club_a: En club
+club_b: Avec le Canada
+club_note: >-
+  Les auteurs de {{ pct(club.male.xg_covered) }} des occasions des hommes et de {{ pct(club.female.xg_covered) }} de celles des
+  femmes ont un historique en club dans ces données. Les championnats européens, la Super Ligue du Nord et la Première
+  ligue canadienne ne sont pas couverts. Les chiffres en club proviennent d'un autre modèle xG.
+check_title: "Coupe du monde 2026 : la précision est revenue, les buts en partie seulement"
+check_text: >-
+  Les rapports de match de la FIFA couvrent des matchs plus récents et permettent donc de tester la tendance avec des
+  données nouvelles. Les hommes ont cadré {{ pct(f.male_2022.on_target_rate) }} de leurs tentatives en 2022 et
+  {{ pct(f.male_2026.on_target_rate) }} en 2026. Sans la victoire 6-0 contre un Qatar réduit à neuf, le taux reste de
+  {{ pct(f.male_2026_without_qatar.on_target_rate) }}. Mais hors de ce match, ils ont marqué
+  {{ f.male_2026_without_qatar.goals }} buts pour {{ n(f.male_2026_without_qatar.xg, 1) }} attendus.
+check_head: [Tournoi, Matchs, Tentatives, Cadrées, Buts, xG]
+check_rows: {male_2022: Hommes 2022, female_2023: Femmes 2023, male_2026: Hommes 2026, male_2026_without_qatar: Hommes 2026 sans le Qatar}
+check_note: >-
+  La FIFA ne compte pas les tentatives comme StatsBomb : ne comparez qu'à l'intérieur de ce tableau. Les buts
+  comprennent les buts contre leur camp des adversaires. Les rapports de 2022 et 2023 ne donnent pas les xG.
+effort_title: Ni l'effort ni l'occupation du terrain n'étaient en cause
+effort:
+  - v: "{{ ran_faster }} sur {{ fifa_matches }}"
+    t: matchs de Coupe du monde où le Canada a couru plus que l'adversaire à haute vitesse, parfois de peu
+  - v: "{{ vol.male.canada.progressive_passes }}–{{ vol.male.opponents.progressive_passes }}"
+    t: passes progressives, hommes contre adversaires
+  - v: "{{ vol.female.canada.progressive_passes }}–{{ vol.female.opponents.progressive_passes }}"
+    t: passes progressives, femmes contre adversaires
+effort_text: >-
+  Compte tenu des adversaires, le bilan des occasions des deux équipes se situait aussi dans la fourchette attendue
+  pour des équipes de leur niveau.
+limits_title: Ce que cette analyse ne peut pas dire
+limits:
+  - "L'échantillon est petit : {{ adj.male.matches }} matchs chez les hommes et {{ adj.female.matches }} chez les femmes. À ce rythme, il faudrait environ {{ confirm }} tirs, soit à peu près {{ confirm_matches }} matchs, pour confirmer un tel écart."
+  - Les données gratuites de StatsBomb s'arrêtent à la Copa América 2024 pour les hommes et à la Coupe du monde 2023 pour les femmes. Les effectifs et le personnel ont changé depuis.
+  - Les xG ne savent pas tout, par exemple la position du corps ou la vitesse à laquelle le ballon arrive.
+  - "La valeur après la frappe vient du modèle propre à ce projet. Il distingue bien les buts des arrêts (AUC de {{ n(models.post_shot_xg.auc, 2) }}), mais ce n'est pas une norme du milieu."
+  - Les données publiques ne contiennent ni charge d'entraînement, ni blessures, ni données de bien-être. Une équipe nationale les ajouterait, avec le consentement des joueurs et joueuses et un accès restreint.
+sources_title: Sources de données
+sources:
+  - {n: Données ouvertes de StatsBomb, t: "{{ matches_total }} matchs internationaux et {{ '{:,}'.format(shots_total).replace(',', ' ') }} tirs, qui servent de référence", u: "https://github.com/statsbomb/open-data"}
+  - {n: Rapports de match du FIFA Training Centre, t: "Distances, vitesses et tirs pour {{ fifa_matches }} matchs du Canada", u: "https://www.fifatrainingcentre.com/"}
+  - {n: American Soccer Analysis, t: "Finition en club en MLS, en NWSL et dans d'autres ligues nord-américaines", u: "https://www.americansocceranalysis.com/"}
+  - {n: Résultats du football international, t: "Tous les résultats des équipes A, convertis en cotes de force", u: "https://github.com/martj42/international_results"}
+build:
+  h: Comment c'est fait
+  t: Une page complémentaire présente le pipeline, les contrôles, les modèles, la sécurité et la confidentialité derrière cette analyse.
+  link: Voir comment c'est fait
+  file: comment-cest-fait.html
+  nav: Comment c'est fait
+ai_title: Oui, l'IA a mis la main à la pâte
+ai:
+  - >-
+    J'ai choisi la question, les sources et l'orientation, et je réponds du résultat. Un assistant d'IA, Claude
+    d'Anthropic, a écrit la majeure partie du code, effectué l'analyse et rédigé ce texte.
+  - >-
+    Les chiffres viennent d'un code que vous pouvez lire et relancer, pas de la mémoire de l'IA, et la page refuse de se
+    générer si les données ne soutiennent plus ses conclusions principales.
+  - >-
+    Quant à cette version française, elle doit beaucoup à l'IA : mon français, lui, s'échauffe encore sur la ligne de
+    touche. Vos corrections sont les bienvenues !
+foot: >-
+  Par Robert Routledge. Projet de portfolio indépendant, sans affiliation avec Canada Soccer, la FIFA ou les fournisseurs
+  de données, et sans leur approbation. Usage non commercial uniquement.
+code: Voir le code
+data_by: Données de match fournies par
+data_updated: Données chargées le {{ loaded }}
+table_toggle: Afficher les chiffres en tableau
+table_gap: Écart pour 100 tirs
+table_shots: Tirs
+table_on: Cadrés
+table_exp: Prévus

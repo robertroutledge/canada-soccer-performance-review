@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ c.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'sha256-{{ script_hash }}'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>{{ c.title }}</title>
+<meta name="description" content="{{ c.description }}">
+<link rel="alternate" hreflang="{{ c.other.lang }}" href="{{ c.other.file }}">
+<style>
+@font-face{font-family:"Public Sans";font-weight:400;src:url({{ fonts['sans-400'] }}) format("woff2")}
+@font-face{font-family:"Public Sans";font-weight:700;src:url({{ fonts['sans-700'] }}) format("woff2")}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:800;src:url({{ fonts['head-800'] }}) format("woff2")}
+{{ css }}
+</style>
+</head>

@@ -1,0 +1,37 @@
+# One file describes one review. Copy it to review another team or tournament.
+slug: canada
+team: Canada
+statsbomb:
+  # Every senior international tournament with full coverage in StatsBomb open data.
+  # The other teams are the benchmark, so keep the list broad.
+  competitions:
+    - {competition_id: 43,   season_id: 3}     # Men's World Cup 2018
+    - {competition_id: 43,   season_id: 106}   # Men's World Cup 2022
+    - {competition_id: 55,   season_id: 43}    # Euro 2020
+    - {competition_id: 55,   season_id: 282}   # Euro 2024
+    - {competition_id: 223,  season_id: 282}   # Copa America 2024
+    - {competition_id: 1267, season_id: 107}   # Africa Cup of Nations 2023
+    - {competition_id: 72,   season_id: 30}    # Women's World Cup 2019
+    - {competition_id: 72,   season_id: 107}   # Women's World Cup 2023
+    - {competition_id: 53,   season_id: 106}   # Women's Euro 2022
+    - {competition_id: 53,   season_id: 315}   # Women's Euro 2025
+fifa_reports:
+  base: https://www.fifatrainingcentre.com/media/native
+  # gender, tournament, path. PDFs are downloaded to a git-ignored cache, never republished.
+  files:
+    - [male,   2022 World Cup, world-cup-2022/report_133002.pdf]
+    - [male,   2022 World Cup, world-cup-2022/report_133019.pdf]
+    - [male,   2022 World Cup, world-cup-2022/report_133036.pdf]
+    - [female, 2023 World Cup, tournaments/womens-world-cup/2023/report_131879.pdf]
+    - [female, 2023 World Cup, tournaments/womens-world-cup/2023/report_131880.pdf]
+    - [female, 2023 World Cup, tournaments/womens-world-cup/2023/report_131882.pdf]
+    - [male,   2026 World Cup, tournaments/fifa-world-cup/2026/PMSR-M03-CAN-V-BIH.pdf]
+    - [male,   2026 World Cup, tournaments/fifa-world-cup/2026/PMSR-M27-CAN-V-QAT.pdf]
+    - [male,   2026 World Cup, tournaments/fifa-world-cup/2026/PMSR-M51-SUI-V-CAN.pdf]
+    - [male,   2026 World Cup, tournaments/fifa-world-cup/2026/PMSR-M73-RSA-V-CAN.pdf]
+    - [male,   2026 World Cup, tournaments/fifa-world-cup/2026/PMSR-M90-CAN-V-MAR.pdf]
+  # Does the pattern hold in a later tournament? "without" repeats the test minus one odd match.
+  later_check: {gender: male, early: 2022 World Cup, late: 2026 World Cup, without: Qatar}
+club_finishing:
+  leagues: [mls, nwsl, uslc, usl1, usls, mlsnp]
+  nationality: Canada
