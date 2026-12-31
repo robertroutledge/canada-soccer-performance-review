@@ -115,7 +115,7 @@ footer.wrap{padding-top:52px;padding-bottom:56px;font-size:.92rem;color:var(--in
 <header class="hero"><div class="wrap">
 <div class="bar"><b class="brand">Routledge Canada Soccer Application</b><nav><a href="index.html">The performance review</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review">See the code</a><span class="langs"><b aria-current="page">English</b><a href="comment-cest-fait.html" lang="fr" hreflang="fr">Français</a></span></nav></div>
   <p class="kicker">Companion to the Canada performance review</p>  <h1>How the review was built</h1>
-  <p class="lede">Data engineering, data science modelling and performance data, brought together to answer one football question. This is how the pieces fit, what was checked, and what is still untested.</p>
+  <p class="lede">Data engineering, data science modelling and performance data, brought together to answer one football question. This is how the pieces fit, what was checked, and where it could go next.</p>
 </div></header>
 <main>
 <section class="wrap">
@@ -126,7 +126,7 @@ footer.wrap{padding-top:52px;padding-bottom:56px;font-size:.92rem;color:var(--in
 <section class="wrap">
   <h2>Data infrastructure and pipeline</h2>
   <ol class="flow"><li><b>Collect</b>Four public sources, with downloads kept on the private side</li><li><b>Join and strip</b>Match teams, dates and players, then drop the names</li><li><b>Check</b>13 checks. A blocking failure stops here and keeps the last good data</li><li><b>Load</b>Replace all tables in one step, or none, and log the run</li><li><b>Analyse and publish</b>Read SQL views, run the models, test the wording, write the pages</li></ol>
-  <p>The last run loaded 27,830 rows. Running it again on the same data gives the same result, confirmed by a content fingerprint. It uses SQLite on a laptop, and the same code is set up for Azure SQL Database.</p>
+  <p>The last run loaded 27,830 rows. Running it again on the same data gives the same result, confirmed by a content fingerprint. The same code runs on SQLite on a laptop and on Azure SQL Database in the cloud, with the same results.</p>
   <p class="links"><span>In the code:</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/src/perfreview">Pipeline</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/src/perfreview/db.py">Database</a></p>
 </section>
 
@@ -162,14 +162,14 @@ footer.wrap{padding-top:52px;padding-bottom:56px;font-size:.92rem;color:var(--in
 </section>
 
 <section class="wrap">
-  <h2>Cloud data platform: designed, not yet run live</h2>
-  <p style="margin-top:14px">The data platform and its engineering and analysis pipelines are designed to run on Azure SQL Database. A script creates the database in Canada with no passwords, one allowed network address and a hard stop at the free limit. The SQL has been checked for syntax, but none of this has run on live Azure yet.</p>
-  <p class="links"><span>In the code:</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/infra/azure/deploy.ps1">Azure script</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/infra/azure/roles.sql">Access roles</a></p>
+  <h2>Cloud data platform: run live on Azure</h2>
+  <p style="margin-top:14px">On December 31, 2026, the data platform and its engineering and analysis pipelines ran from start to finish on a live Azure SQL Database hosted in Canada. That run loaded the same 27,830 rows as the laptop version, with the same content fingerprint and the same results. One script creates the database and runs everything, with no passwords and a hard stop at the free limit. Network access opens for the run and closes afterwards.</p>
+  <p class="links"><span>In the code:</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/infra/azure/cloudshell.sh">Azure script</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/infra/azure/roles.sql">Access roles</a></p>
 </section>
 
 <section class="wrap">
   <h2>Data governance, security and responsible use of player information</h2>
-  <div class="cards"><div><h3>No passwords</h3><p>The Azure setup uses short-lived Microsoft sign-in tokens. Password sign-in is switched off.</p></div><div><h3>Least access</h3><p>Separate roles for the administrator, the loader and the report reader, plus one allowed network address.</p></div><div><h3>No player names</h3><p>Names are used once, in memory, to match club records. Only team totals and charts are published.</p></div><div><h3>Data vendor terms respected</h3><p>StatsBomb does not allow its data to be passed on, so single-shot data stays out of the public code.</p></div><div><h3>A check that blocks personal data</h3><p>A load is rejected if it contains a name, birth date or body measurement.</p></div><div><h3>A closed page</h3><p>These pages load nothing from outside, set no cookies and have no trackers.</p></div></div>
+  <div class="cards"><div><h3>No passwords</h3><p>The Azure setup uses short-lived Microsoft sign-in tokens. Password sign-in is switched off.</p></div><div><h3>Least access</h3><p>The database accepts no network connections between runs. Separate loader and report reader roles are written for when more people need access.</p></div><div><h3>No player names</h3><p>Names are used once, in memory, to match club records. Only team totals and charts are published.</p></div><div><h3>Data vendor terms respected</h3><p>StatsBomb does not allow its data to be passed on, so single-shot data stays out of the public code.</p></div><div><h3>A check that blocks personal data</h3><p>A load is rejected if it contains a name, birth date or body measurement.</p></div><div><h3>A closed page</h3><p>These pages load nothing from outside, set no cookies and have no trackers.</p></div></div>
   <p class="links"><span>In the code:</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/GOVERNANCE.md">Governance document</a></p>
 </section>
 

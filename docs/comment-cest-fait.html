@@ -115,7 +115,7 @@ footer.wrap{padding-top:52px;padding-bottom:56px;font-size:.92rem;color:var(--in
 <header class="hero"><div class="wrap">
 <div class="bar"><b class="brand">Routledge : candidature à Canada Soccer</b><nav><a href="fr.html">L’analyse de performance</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review">Voir le code</a><span class="langs"><a href="how-it-was-built.html" lang="en" hreflang="en">English</a><b aria-current="page">Français</b></span></nav></div>
   <p class="kicker">Complément à l’analyse de performance du Canada</p>  <h1>Comment l’analyse a été réalisée</h1>
-  <p class="lede">L’ingénierie des données, la modélisation et les données de performance, réunies pour répondre à une question de football. Voici comment les pièces s’assemblent, ce qui a été vérifié et ce qui reste à tester.</p>
+  <p class="lede">L’ingénierie des données, la modélisation et les données de performance, réunies pour répondre à une question de football. Voici comment les pièces s’assemblent, ce qui a été vérifié et ce qui pourrait suivre.</p>
 </div></header>
 <main>
 <section class="wrap">
@@ -126,7 +126,7 @@ footer.wrap{padding-top:52px;padding-bottom:56px;font-size:.92rem;color:var(--in
 <section class="wrap">
   <h2>Infrastructure de données et pipeline</h2>
   <ol class="flow"><li><b>Recueillir</b>Quatre sources publiques, dont les fichiers téléchargés restent privés</li><li><b>Réunir et épurer</b>Associer équipes, dates et joueurs, puis supprimer les noms</li><li><b>Vérifier</b>13 contrôles. Un échec bloquant arrête tout et conserve les dernières bonnes données</li><li><b>Charger</b>Remplacer toutes les tables d’un coup, ou aucune, et consigner l’exécution</li><li><b>Analyser et publier</b>Lire les vues SQL, exécuter les modèles, tester le texte, écrire les pages</li></ol>
-  <p>La dernière exécution a chargé 27 830 lignes. Une nouvelle exécution avec les mêmes données donne le même résultat, ce que confirme une empreinte du contenu. Le tout utilise SQLite sur un portable, et le même code est prêt pour Azure SQL Database.</p>
+  <p>La dernière exécution a chargé 27 830 lignes. Une nouvelle exécution avec les mêmes données donne le même résultat, ce que confirme une empreinte du contenu. Le même code fonctionne avec SQLite sur un portable et avec Azure SQL Database dans le nuage, avec les mêmes résultats.</p>
   <p class="links"><span>Dans le code :</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/src/perfreview">Pipeline</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/src/perfreview/db.py">Base de données</a></p>
 </section>
 
@@ -162,14 +162,14 @@ footer.wrap{padding-top:52px;padding-bottom:56px;font-size:.92rem;color:var(--in
 </section>
 
 <section class="wrap">
-  <h2>Plateforme de données infonuagique : conçue, mais pas encore exécutée</h2>
-  <p style="margin-top:14px">La plateforme de données et ses pipelines d’ingénierie et d’analyse sont conçus pour Azure SQL Database. Un script crée la base de données au Canada, sans mot de passe, avec une seule adresse réseau autorisée et un arrêt automatique à la limite gratuite. La syntaxe SQL a été vérifiée, mais rien de tout cela n’a encore été exécuté sur Azure.</p>
-  <p class="links"><span>Dans le code :</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/infra/azure/deploy.ps1">Script Azure</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/infra/azure/roles.sql">Rôles d’accès</a></p>
+  <h2>Plateforme de données infonuagique : exécutée sur Azure</h2>
+  <p style="margin-top:14px">Le 31 décembre 2026, la plateforme de données et ses pipelines d’ingénierie et d’analyse ont été exécutés du début à la fin sur une vraie base Azure SQL Database hébergée au Canada. Cette exécution a chargé les mêmes 27 830 lignes que la version sur portable, avec la même empreinte du contenu et les mêmes résultats. Un seul script crée la base de données et exécute le tout, sans mot de passe et avec un arrêt automatique à la limite gratuite. L’accès réseau s’ouvre pour l’exécution, puis se referme.</p>
+  <p class="links"><span>Dans le code :</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/infra/azure/cloudshell.sh">Script Azure</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/infra/azure/roles.sql">Rôles d’accès</a></p>
 </section>
 
 <section class="wrap">
   <h2>Gouvernance des données, sécurité et utilisation responsable des renseignements sur les joueurs et joueuses</h2>
-  <div class="cards"><div><h3>Aucun mot de passe</h3><p>La configuration Azure utilise des jetons Microsoft de courte durée. La connexion par mot de passe est désactivée.</p></div><div><h3>Accès minimal</h3><p>Des rôles distincts pour l’administration, le chargement et la lecture, et une seule adresse réseau autorisée.</p></div><div><h3>Aucun nom</h3><p>Les noms servent une seule fois, en mémoire, à retrouver les statistiques en club. Seuls des totaux d’équipe et des graphiques sont publiés.</p></div><div><h3>Respect des conditions des fournisseurs</h3><p>StatsBomb ne permet pas de transmettre ses données. Les données de chaque tir restent donc hors du code public.</p></div><div><h3>Un contrôle qui bloque les renseignements personnels</h3><p>Un chargement est refusé s’il contient un nom, une date de naissance ou une mesure corporelle.</p></div><div><h3>Une page fermée</h3><p>Ces pages ne chargent rien de l’extérieur et n’ont ni témoins (cookies) ni traceurs.</p></div></div>
+  <div class="cards"><div><h3>Aucun mot de passe</h3><p>La configuration Azure utilise des jetons Microsoft de courte durée. La connexion par mot de passe est désactivée.</p></div><div><h3>Accès minimal</h3><p>La base de données n’accepte aucune connexion réseau entre les exécutions. Des rôles distincts pour le chargement et la lecture sont prêts pour le jour où d’autres personnes auront besoin d’un accès.</p></div><div><h3>Aucun nom</h3><p>Les noms servent une seule fois, en mémoire, à retrouver les statistiques en club. Seuls des totaux d’équipe et des graphiques sont publiés.</p></div><div><h3>Respect des conditions des fournisseurs</h3><p>StatsBomb ne permet pas de transmettre ses données. Les données de chaque tir restent donc hors du code public.</p></div><div><h3>Un contrôle qui bloque les renseignements personnels</h3><p>Un chargement est refusé s’il contient un nom, une date de naissance ou une mesure corporelle.</p></div><div><h3>Une page fermée</h3><p>Ces pages ne chargent rien de l’extérieur et n’ont ni témoins (cookies) ni traceurs.</p></div></div>
   <p class="links"><span>Dans le code :</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/GOVERNANCE.md">Document de gouvernance</a></p>
 </section>
 

@@ -14,7 +14,7 @@ param(
     [Parameter(Mandatory)][ValidateScript({ [ipaddress]::Parse($_).AddressFamily -eq 'InterNetwork' })][string]$MyIp,
     [string]$ResourceGroup = 'rg-perfreview',
     [string]$DatabaseName = 'perfreview',
-    [string]$Location = 'canadacentral'
+    [string]$Location = 'canadaeast'
 )
 $ErrorActionPreference = 'Stop'
 function Invoke-Az { $out = & az @args; if ($LASTEXITCODE -ne 0) { throw "az $($args[0..2] -join ' ') failed" }; $out }

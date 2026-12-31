@@ -97,7 +97,7 @@ def test_values_are_bound_not_pasted(engine):
 
 
 def test_sql_is_valid_for_azure():
-    """Parses as T-SQL. This is a syntax check, not a run against a real server."""
+    """Parses as T-SQL, so a mistake shows up here before a run on the real server."""
     for statement in db.view_statements():
         assert sqlglot.parse_one(statement, read="tsql", error_level=sqlglot.ErrorLevel.RAISE)
         assert " LIMIT " not in statement.upper()

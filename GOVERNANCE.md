@@ -31,8 +31,8 @@ This is a non-commercial portfolio project. Any paid or official use needs new a
 |---|---|
 | No stored secrets | Azure access uses short-lived Microsoft Entra tokens. Password sign-in is switched off on the server. |
 | Encrypted connection | TLS 1.2 or higher with certificate checks. The code refuses any host that is not Azure SQL. |
-| Narrow network access | One firewall rule for one address. No "allow all Azure services" rule. |
-| Least privilege | Separate roles for the admin, the loader and the report reader ([roles.sql](infra/azure/roles.sql)). |
+| Narrow network access | One firewall rule for one address, removed when the Cloud Shell run ends. No "allow all Azure services" rule. |
+| Least privilege | One person has access today. Separate loader and report reader roles are written for when others need it ([roles.sql](infra/azure/roles.sql)). |
 | Safe SQL | Values are always bound parameters. A test tries an injection. |
 | Controlled automation | GitHub Actions has read-only access and is pinned to exact commits. Dependabot proposes updates. |
 | Locked-down page | A content security policy blocks everything except the page's own script, by hash. |

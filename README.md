@@ -74,9 +74,10 @@ bash infra/azure/cloudshell.sh plan    # shows what would be created
 bash infra/azure/cloudshell.sh run     # creates the free database and runs the whole pipeline on it
 ```
 
-This script has not been run on live Azure yet. It uses the free tier with a hard stop at the monthly limit, Microsoft Entra sign-in with no passwords, and a firewall rule
-for the Cloud Shell session only, which is removed afterwards. To run from your own Windows computer instead, use
-[`deploy.ps1`](infra/azure/deploy.ps1).
+This ran from start to finish on live Azure SQL Database on December 31, 2026, with the same 27,830 rows, content fingerprint
+and results as the local run. It uses the free tier with a hard stop at the monthly limit, Microsoft Entra sign-in with no passwords, and a firewall rule
+for the Cloud Shell session only, which is removed afterwards. The default region is Canada East.
+For a Windows computer there is also [`deploy.ps1`](infra/azure/deploy.ps1), which has not been run yet.
 
 ## Method
 

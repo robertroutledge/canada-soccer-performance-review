@@ -11,7 +11,7 @@ cd "$(dirname "$0")/../.."
 
 RG="${RG:-rg-perfreview}"
 DB="${DB:-perfreview}"
-LOCATION="${LOCATION:-canadacentral}"
+LOCATION="${LOCATION:-canadaeast}"   # Canada Central was refusing new servers in December 2026
 SUBSCRIPTION=$(az account show --query id -o tsv)
 # Server names are shared by all of Azure and tied to one region, even after a failed attempt,
 # so add a short code that is stable for this subscription and region.
