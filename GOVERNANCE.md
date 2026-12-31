@@ -1,4 +1,4 @@
-# Security, data and privacy
+# Data governance, security and responsible use of player information
 
 What this project does today, and what would change if a national team used it with its own data.
 

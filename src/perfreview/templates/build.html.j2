@@ -8,6 +8,11 @@
 </div></header>
 <main>
 <section class="wrap">
+  <h2>{{ c.start_title }}</h2>
+  <p style="margin-top:14px">{{ c.start_text }}</p>
+</section>
+
+<section class="wrap">
   <h2>{{ c.flow_title }}</h2>
   <ol class="flow">{% for s in c.flow %}<li><b>{{ s.h }}</b>{{ s.t }}</li>{% endfor %}</ol>
   <p>{{ c.flow_text }}</p>

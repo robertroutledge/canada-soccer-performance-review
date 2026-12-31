@@ -7,10 +7,15 @@ kicker: Companion to the Canada performance review
 back: {file: index.html, label: The performance review}
 h1: How the review was built
 lede: >-
-  Four public sources, one database, tested models and a page anyone can read. This is how the pieces fit together, what was
-  checked, and what is still untested.
+  Data engineering, data science modelling and performance data, brought together to answer one football question. This is
+  how the pieces fit, what was checked, and what is still untested.
 see: "In the code:"
-flow_title: How the pipeline works
+start_title: It starts with a football problem
+start_text: >-
+  The question came first: why did Canada's national teams score fewer goals than their chances were worth? The data, models and
+  tools were chosen to answer it, then translated into meaningful information that coaches, players and decision-makers can use
+  without a statistics background.
+flow_title: Data infrastructure and pipeline
 flow:
   - {h: Collect, t: "Four public sources, with downloads kept on the private side"}
   - {h: Join and strip, t: "Match teams, dates and players, then drop the names"}
@@ -21,30 +26,31 @@ flow_text: >-
   The last run loaded {{ '{:,}'.format(r.run.rows_loaded) }} rows. Running it again on the same data gives the same result,
   confirmed by a content fingerprint. It uses SQLite on a laptop, and the same code is set up for Azure SQL Database.
 flow_links: [{t: Pipeline, u: src/perfreview}, {t: Database, u: src/perfreview/db.py}]
-join_title: Four sources, one version of the truth
+join_title: A single source of data truth
 join_text: >-
-  Each source spells teams, dates and players differently. The pipeline settles on one spelling and one record per match, so
-  every number in the review comes from the same place. Where two sources cover the same match, it compares them.
+  The pipeline integrates match data, physical performance, club form and results from four sources. Each one spells teams, dates
+  and players differently, so it settles on one spelling and one record per match. Where two sources cover the same match, it
+  compares them.
 join_head: [Source, What it adds, How it joins]
 join:
-  - {a: StatsBomb events, b: "Shots, passes, pressures and chance values", c: "The base record for each match"}
-  - {a: FIFA match reports, b: "Distance, speed and later matches", c: "Date and team, checked against StatsBomb scores"}
-  - {a: American Soccer Analysis, b: "How the same players finish for their clubs", c: "Player name, used once and then dropped"}
-  - {a: International results, b: "Strength of each opponent", c: "Date and both teams, allowing one day for time zones"}
+  - {a: StatsBomb events, b: "Match data: shots, passes, pressures and chance values", c: "The base record for each match"}
+  - {a: FIFA match reports, b: "Physical performance: distance and speed, plus later matches", c: "Date and team, checked against StatsBomb scores"}
+  - {a: American Soccer Analysis, b: "Club performance: how the same players finish", c: "Player name, used once and then dropped"}
+  - {a: International results, b: "Opponent strength for every match", c: "Date and both teams, allowing one day for time zones"}
 join_links: [{t: Joining the sources, u: src/perfreview/transform.py}, {t: SQL views, u: sql/views.sql}]
-method_title: One method for both teams
+method_title: A shared, standardized approach across national teams
 method_text: >-
-  The men's and women's teams go through identical definitions, checks and models. One settings file decides which team and
-  tournaments are reviewed.
+  The men's and women's teams go through the same standardized analytical methods, so their results can be compared fairly. One
+  settings file decides which team and tournaments are reviewed.
 method:
-  - {h: Compare with everyone, t: "Canada is measured against every other team in {{ matches_total }} international matches, not against a target I picked."}
+  - {h: Independent and objective, t: "Canada is measured against every other team in {{ matches_total }} international matches, not against a target I picked."}
   - {h: Allow for the opponent, t: "Strength ratings use only results from before each match, so a rating never contains the result it helps explain."}
   - {h: Test against luck, t: "Every shot is replayed 100,000 times to see how often chance alone gives a result this low."}
   - {h: Check with later data, t: "The pattern was tested again on the 2026 World Cup, using a different provider."}
 method_links: [{t: Settings, u: config/canada.yaml}, {t: Analysis, u: src/perfreview/analysis.py}]
-checks_title: What is checked on every load
+checks_title: Consistent, high-quality data
 checks_text: >-
-  {{ checks.passed }} of {{ checks.total }} passed. The remaining one is a warning, left visible on purpose: FIFA and StatsBomb count
+  {{ checks.total }} checks run every time data is loaded, and {{ checks.passed }} passed on the last run. The remaining one is a warning, left visible on purpose: FIFA and StatsBomb count
   passes differently, by up to about 20%.
 checks_head: [Check, If it fails, Result]
 severity: {error: Stops the load, warning: Raises a warning}
@@ -64,9 +70,10 @@ check_names:
   two_teams_per_match: Every match has exactly two teams
   xg_is_calibrated: Expected goals match real goals within 5%
 checks_links: [{t: Quality checks, u: src/perfreview/quality.py}, {t: Tests, u: tests}]
-models_title: How the models were tested
+models_title: Data science modelling
 models_text: >-
-  Every model was tested on matches it had not seen, and none was trained on Canada's shots. In the score below, 1.0 is
+  Statistical modelling and machine learning estimate what an average team would have done with the same shots. Every model was
+  tested on matches it had not seen, and none was trained on Canada's shots. In the score below, 1.0 is
   perfect and 0.5 is a coin toss.
 models_head: [Model, Question, Shots, Score, Predicted, Actual]
 models_rows:
@@ -78,37 +85,40 @@ models_note: >-
   StatsBomb's own xG model is slightly better than this project's, so the review uses theirs. The main finding, that about
   {{ pct(j.both.share_before_keeper) }} of the gap appears before the keeper is involved, also holds with two other model
   types: {{ pct(r.robustness.random_forest) }} and {{ pct(r.robustness.logistic) }}.
-cloud_title: Ready for the cloud, not yet proven there
+cloud_title: "Cloud data platform: designed, not yet run live"
 cloud_text: >-
-  The same code is set up for Azure SQL Database. A script creates the database in Canada with no passwords, one allowed network
+  The data platform and its engineering and analysis pipelines are designed to run on Azure SQL Database. A script creates the database in Canada with no passwords, one allowed network
   address and a hard stop at the free limit. The SQL has been checked for syntax, but none of this has run on live Azure yet.
 cloud_links: [{t: Azure script, u: infra/azure/deploy.ps1}, {t: Access roles, u: infra/azure/roles.sql}]
-safe_title: Security, privacy and data rights
+safe_title: Data governance, security and responsible use of player information
 safe:
   - {h: No passwords, t: "The Azure setup uses short-lived Microsoft sign-in tokens. Password sign-in is switched off."}
   - {h: Least access, t: "Separate roles for the administrator, the loader and the report reader, plus one allowed network address."}
   - {h: No player names, t: "Names are used once, in memory, to match club records. Only team totals and charts are published."}
-  - {h: Provider terms respected, t: "StatsBomb does not allow its data to be passed on, so single-shot data stays out of the public code."}
+  - {h: Data vendor terms respected, t: "StatsBomb does not allow its data to be passed on, so single-shot data stays out of the public code."}
   - {h: A check that blocks personal data, t: "A load is rejected if it contains a name, birth date or body measurement."}
   - {h: A closed page, t: "These pages load nothing from outside, set no cookies and have no trackers."}
 safe_links: [{t: Governance document, u: GOVERNANCE.md}]
-next_title: What would come next
-next_text: With internal data and more time, these are the first things I would add.
+next_title: Where it could go next
+next_text: The same foundation could support preparation, performance evaluation and player development across the national team pathway.
 next:
-  - One shared identifier for every player, because every other join depends on it.
-  - Training, fitness and wellness data, with player consent and its own access list.
-  - Automatic runs around camps and match days, with an alert when a check fails.
+  - "Training, player monitoring and player value data, joined to match data through one shared player identifier."
+  - "Youth national teams on the same methods, so progression to the senior teams can be followed over time."
+  - "Models for player performance and talent identification, built on larger samples with coaches and scouts involved."
+  - "Research questions co-created with universities, using data they are cleared to use."
+  - "Workshops and knowledge sharing, so staff can read and question the analysis themselves. The method is already packaged as a reusable AI skill."
+  - "One register of data vendors, with contracts, costs and renewal dates."
 fabric:
   h: With Microsoft Fabric, the review would be interactive
   t: >-
     In Fabric I would publish it as a report with slicers for tournament, year, men's or women's team, and opponent, so staff
     could answer their own questions. I don't have a Fabric licence available, so the HTML page is a sample of the content.
-ai_title: How AI was used, and what the checks caught
+ai_title: "AI coding tools: used, tested and corrected"
 ai:
   - >-
     I chose the question, the sources and the direction, and I answer for the result. An AI assistant, Claude by Anthropic,
     wrote most of the code, ran the analysis and drafted the text, including the French.
-  - "AI makes mistakes that look finished. Three that were caught and fixed while building this:"
+  - "AI adds speed, but it makes mistakes that look finished, so its work has to be tested and corrected. Three examples from this project:"
 ai_caught:
   - "Two source descriptions were cut off mid-sentence. A test comparing the English and French pages found it."
   - "Rebuilding from a clean copy gave a different data fingerprint. The club data service changes its last decimals from call to call, so those values are now rounded."

@@ -7,10 +7,15 @@ kicker: Complément à l'analyse de performance du Canada
 back: {file: fr.html, label: "L'analyse de performance"}
 h1: Comment l'analyse a été réalisée
 lede: >-
-  Quatre sources publiques, une base de données, des modèles testés et une page que tout le monde peut lire. Voici comment les
-  pièces s'assemblent, ce qui a été vérifié et ce qui reste à tester.
+  L'ingénierie des données, la modélisation et les données de performance, réunies pour répondre à une question de football.
+  Voici comment les pièces s'assemblent, ce qui a été vérifié et ce qui reste à tester.
 see: "Dans le code :"
-flow_title: Comment fonctionne le pipeline
+start_title: Tout part d'un problème de football
+start_text: >-
+  La question est venue en premier : pourquoi les équipes nationales du Canada ont-elles marqué moins de buts que ne le valaient
+  leurs occasions ? Les données, les modèles et les outils ont été choisis pour y répondre, puis traduits en information utile aux
+  entraîneurs, aux joueurs et joueuses et aux décideurs, sans bagage en statistique.
+flow_title: Infrastructure de données et pipeline
 flow:
   - {h: Recueillir, t: "Quatre sources publiques, dont les fichiers téléchargés restent privés"}
   - {h: Réunir et épurer, t: "Associer équipes, dates et joueurs, puis supprimer les noms"}
@@ -22,31 +27,31 @@ flow_text: >-
   résultat, ce que confirme une empreinte du contenu. Le tout utilise SQLite sur un portable, et le même code est prêt pour
   Azure SQL Database.
 flow_links: [{t: Pipeline, u: src/perfreview}, {t: Base de données, u: src/perfreview/db.py}]
-join_title: Quatre sources, une seule version des faits
+join_title: Une source unique de vérité pour les données
 join_text: >-
-  Chaque source écrit à sa façon les équipes, les dates et les noms. Le pipeline retient une seule graphie et une seule fiche par
-  match, de sorte que tous les chiffres de l'analyse viennent du même endroit. Quand deux sources couvrent un même match, il les
-  compare.
+  Le pipeline intègre les données de match, la performance physique, le rendement en club et les résultats de quatre sources.
+  Chacune écrit à sa façon les équipes, les dates et les noms. Il retient donc une seule graphie et une seule fiche par match.
+  Quand deux sources couvrent un même match, il les compare.
 join_head: [Source, Ce qu'elle apporte, Comment elle se joint]
 join:
-  - {a: Événements StatsBomb, b: "Tirs, passes, pressions et valeur des occasions", c: "La fiche de base de chaque match"}
-  - {a: Rapports de match de la FIFA, b: "Distances, vitesses et matchs plus récents", c: "Date et équipe, avec vérification des scores de StatsBomb"}
-  - {a: American Soccer Analysis, b: "La finition des mêmes joueurs et joueuses en club", c: "Nom, utilisé une fois puis supprimé"}
-  - {a: Résultats internationaux, b: "La force de chaque adversaire", c: "Date et deux équipes, avec un jour de tolérance pour les fuseaux horaires"}
+  - {a: Événements StatsBomb, b: "Données de match : tirs, passes, pressions et valeur des occasions", c: "La fiche de base de chaque match"}
+  - {a: Rapports de match de la FIFA, b: "Performance physique : distances et vitesses, et matchs plus récents", c: "Date et équipe, avec vérification des scores de StatsBomb"}
+  - {a: American Soccer Analysis, b: "Rendement en club : la finition des mêmes joueurs et joueuses", c: "Nom, utilisé une fois puis supprimé"}
+  - {a: Résultats internationaux, b: "Force de l'adversaire à chaque match", c: "Date et deux équipes, avec un jour de tolérance pour les fuseaux horaires"}
 join_links: [{t: Jonction des sources, u: src/perfreview/transform.py}, {t: Vues SQL, u: sql/views.sql}]
-method_title: Une seule méthode pour les deux équipes
+method_title: Une approche commune et normalisée pour les équipes nationales
 method_text: >-
-  Les équipes masculine et féminine passent par des définitions, des contrôles et des modèles identiques. Un seul fichier de
-  réglages détermine l'équipe et les tournois analysés.
+  Les équipes masculine et féminine passent par les mêmes méthodes d'analyse normalisées, ce qui permet de comparer équitablement
+  leurs résultats. Un seul fichier de réglages détermine l'équipe et les tournois analysés.
 method:
-  - {h: Comparer avec toutes les équipes, t: "Le Canada est comparé à toutes les autres équipes dans {{ matches_total }} matchs internationaux, et non à une cible que j'aurais choisie."}
+  - {h: Indépendante et objective, t: "Le Canada est comparé à toutes les autres équipes dans {{ matches_total }} matchs internationaux, et non à une cible que j'aurais choisie."}
   - {h: Tenir compte de l'adversaire, t: "Les cotes de force n'utilisent que les résultats antérieurs à chaque match. Une cote ne contient donc jamais le résultat qu'elle aide à expliquer."}
   - {h: Mettre à l'épreuve du hasard, t: "Chaque tir est rejoué 100 000 fois pour voir à quelle fréquence le hasard seul donne un résultat aussi bas."}
   - {h: Vérifier avec des données plus récentes, t: "La tendance a été testée de nouveau sur la Coupe du monde 2026, avec un autre fournisseur."}
 method_links: [{t: Réglages, u: config/canada.yaml}, {t: Analyse, u: src/perfreview/analysis.py}]
-checks_title: Ce qui est vérifié à chaque chargement
+checks_title: Des données cohérentes et de qualité
 checks_text: >-
-  {{ checks.passed }} contrôles réussis sur {{ checks.total }}. Le dernier est un avertissement, laissé visible volontairement : la FIFA et
+  {{ checks.total }} contrôles s'exécutent à chaque chargement, et {{ checks.passed }} ont réussi la dernière fois. Le dernier est un avertissement, laissé visible volontairement : la FIFA et
   StatsBomb ne comptent pas les passes de la même façon, avec un écart allant jusqu'à environ 20 %.
 checks_head: [Contrôle, En cas d'échec, Résultat]
 severity: {error: Arrête le chargement, warning: Donne un avertissement}
@@ -66,9 +71,10 @@ check_names:
   two_teams_per_match: Chaque match compte exactement deux équipes
   xg_is_calibrated: Les buts attendus correspondent aux buts réels à 5 % près
 checks_links: [{t: Contrôles de qualité, u: src/perfreview/quality.py}, {t: Tests, u: tests}]
-models_title: Comment les modèles ont été testés
+models_title: Modélisation en science des données
 models_text: >-
-  Chaque modèle a été testé sur des matchs qu'il n'avait jamais vus, et aucun n'a été entraîné avec les tirs du Canada. Dans la
+  La modélisation statistique et l'apprentissage automatique estiment ce qu'une équipe moyenne aurait fait des mêmes tirs. Chaque
+  modèle a été testé sur des matchs qu'il n'avait jamais vus, et aucun n'a été entraîné avec les tirs du Canada. Dans la
   note ci-dessous, 1,0 est parfait et 0,5 équivaut à un tirage à pile ou face.
 models_head: [Modèle, Question, Tirs, Note, Prévu, Réel]
 models_rows:
@@ -80,13 +86,13 @@ models_note: >-
   Le modèle xG de StatsBomb est un peu meilleur que celui de ce projet, et c'est donc le leur que l'analyse utilise. Le résultat principal,
   soit qu'environ {{ pct(j.both.share_before_keeper) }} de l'écart apparaît avant l'intervention du gardien, tient aussi avec deux
   autres types de modèles : {{ pct(r.robustness.random_forest) }} et {{ pct(r.robustness.logistic) }}.
-cloud_title: Prêt pour le nuage, mais pas encore éprouvé
+cloud_title: "Plateforme de données infonuagique : conçue, mais pas encore exécutée"
 cloud_text: >-
-  Le même code est prêt pour Azure SQL Database. Un script crée la base de données au Canada, sans mot de passe, avec une seule
+  La plateforme de données et ses pipelines d'ingénierie et d'analyse sont conçus pour Azure SQL Database. Un script crée la base de données au Canada, sans mot de passe, avec une seule
   adresse réseau autorisée et un arrêt automatique à la limite gratuite. La syntaxe SQL a été vérifiée, mais rien de tout
   cela n'a encore été exécuté sur Azure.
 cloud_links: [{t: Script Azure, u: infra/azure/deploy.ps1}, {t: Rôles d'accès, u: infra/azure/roles.sql}]
-safe_title: Sécurité, confidentialité et droits sur les données
+safe_title: Gouvernance des données, sécurité et utilisation responsable des renseignements sur les joueurs et joueuses
 safe:
   - {h: Aucun mot de passe, t: "La configuration Azure utilise des jetons Microsoft de courte durée. La connexion par mot de passe est désactivée."}
   - {h: Accès minimal, t: "Des rôles distincts pour l'administration, le chargement et la lecture, et une seule adresse réseau autorisée."}
@@ -96,23 +102,26 @@ safe:
   - {h: Une page fermée, t: "Ces pages ne chargent rien de l'extérieur et n'ont ni témoins (cookies) ni traceurs."}
 safe_links: [{t: Document de gouvernance, u: GOVERNANCE.md}]
 next_title: Et ensuite
-next_text: Avec des données internes et plus de temps, voici ce que j'ajouterais en premier.
+next_text: La même base pourrait soutenir la préparation, l'évaluation de la performance et le développement des athlètes dans tout le parcours des équipes nationales.
 next:
-  - Un identifiant commun pour chaque joueur et joueuse, car toutes les autres jonctions en dépendent.
-  - Les données d'entraînement, de condition physique et de bien-être, avec le consentement des athlètes et une liste d'accès distincte.
-  - Des exécutions automatiques autour des camps et des matchs, avec une alerte lorsqu'un contrôle échoue.
+  - "Les données d'entraînement, de suivi et de valeur des athlètes, liées aux données de match par un identifiant commun."
+  - "Les équipes nationales jeunesse, avec les mêmes méthodes, pour suivre la progression vers les équipes seniors."
+  - "Des modèles de performance individuelle et de détection de talents, fondés sur de plus grands échantillons et sur l'avis des entraîneurs et des recruteurs."
+  - "Des questions de recherche élaborées avec des universités, à partir de données qu'elles ont le droit d'utiliser."
+  - "Des ateliers et un partage des connaissances, pour que le personnel puisse lire et questionner l'analyse. La méthode est déjà offerte comme compétence d'IA réutilisable."
+  - "Un registre des fournisseurs de données, avec les contrats, les coûts et les dates de renouvellement."
 fabric:
   h: Avec Microsoft Fabric, l'analyse serait interactive
   t: >-
     Dans Fabric, je la publierais avec des segments (filtres) par tournoi, année, équipe masculine ou féminine et adversaire, pour
     que le personnel puisse répondre à ses propres questions. Comme je n'ai pas de licence Fabric, la page HTML sert d'exemple du
     contenu.
-ai_title: Comment l'IA a servi, et ce que les contrôles ont repéré
+ai_title: "Outils de programmation par IA : utilisés, testés et corrigés"
 ai:
   - >-
     J'ai choisi la question, les sources et l'orientation, et je réponds du résultat. Un assistant d'IA, Claude d'Anthropic, a
     écrit la majeure partie du code, effectué l'analyse et rédigé le texte, y compris en français.
-  - "L'IA commet des erreurs qui ont l'air d'un travail fini. En voici trois, repérées et corrigées en cours de route :"
+  - "L'IA fait gagner du temps, mais elle commet des erreurs qui ont l'air d'un travail fini. Il faut donc tester et corriger son travail. Trois exemples tirés de ce projet :"
 ai_caught:
   - "Deux descriptions de sources étaient coupées au milieu de la phrase. Un test qui compare les pages anglaise et française l'a révélé."
   - "Une reconstruction à partir d'une copie vierge donnait une empreinte différente. Le service de données de club change ses dernières décimales d'un appel à l'autre, et ces valeurs sont donc maintenant arrondies."

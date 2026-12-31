@@ -115,69 +115,74 @@ footer.wrap{padding-top:52px;padding-bottom:56px;font-size:.92rem;color:var(--in
 <header class="hero"><div class="wrap">
 <div class="bar"><b class="brand">Routledge Canada Soccer Application</b><nav><a href="index.html">The performance review</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review">See the code</a><span class="langs"><b aria-current="page">English</b><a href="comment-cest-fait.html" lang="fr" hreflang="fr">Français</a></span></nav></div>
   <p class="kicker">Companion to the Canada performance review</p>  <h1>How the review was built</h1>
-  <p class="lede">Four public sources, one database, tested models and a page anyone can read. This is how the pieces fit together, what was checked, and what is still untested.</p>
+  <p class="lede">Data engineering, data science modelling and performance data, brought together to answer one football question. This is how the pieces fit, what was checked, and what is still untested.</p>
 </div></header>
 <main>
 <section class="wrap">
-  <h2>How the pipeline works</h2>
+  <h2>It starts with a football problem</h2>
+  <p style="margin-top:14px">The question came first: why did Canada’s national teams score fewer goals than their chances were worth? The data, models and tools were chosen to answer it, then translated into meaningful information that coaches, players and decision-makers can use without a statistics background.</p>
+</section>
+
+<section class="wrap">
+  <h2>Data infrastructure and pipeline</h2>
   <ol class="flow"><li><b>Collect</b>Four public sources, with downloads kept on the private side</li><li><b>Join and strip</b>Match teams, dates and players, then drop the names</li><li><b>Check</b>13 checks. A blocking failure stops here and keeps the last good data</li><li><b>Load</b>Replace all tables in one step, or none, and log the run</li><li><b>Analyse and publish</b>Read SQL views, run the models, test the wording, write the pages</li></ol>
   <p>The last run loaded 27,830 rows. Running it again on the same data gives the same result, confirmed by a content fingerprint. It uses SQLite on a laptop, and the same code is set up for Azure SQL Database.</p>
   <p class="links"><span>In the code:</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/src/perfreview">Pipeline</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/src/perfreview/db.py">Database</a></p>
 </section>
 
 <section class="wrap">
-  <h2>Four sources, one version of the truth</h2>
-  <p style="margin-top:14px">Each source spells teams, dates and players differently. The pipeline settles on one spelling and one record per match, so every number in the review comes from the same place. Where two sources cover the same match, it compares them.</p>
+  <h2>A single source of data truth</h2>
+  <p style="margin-top:14px">The pipeline integrates match data, physical performance, club form and results from four sources. Each one spells teams, dates and players differently, so it settles on one spelling and one record per match. Where two sources cover the same match, it compares them.</p>
   <div class="figure"><table class="words"><thead><tr><th scope="col">Source</th><th scope="col">What it adds</th><th scope="col">How it joins</th></tr></thead>
-    <tbody><tr><th scope="row">StatsBomb events</th><td>Shots, passes, pressures and chance values</td><td>The base record for each match</td></tr><tr><th scope="row">FIFA match reports</th><td>Distance, speed and later matches</td><td>Date and team, checked against StatsBomb scores</td></tr><tr><th scope="row">American Soccer Analysis</th><td>How the same players finish for their clubs</td><td>Player name, used once and then dropped</td></tr><tr><th scope="row">International results</th><td>Strength of each opponent</td><td>Date and both teams, allowing one day for time zones</td></tr></tbody></table></div>
+    <tbody><tr><th scope="row">StatsBomb events</th><td>Match data: shots, passes, pressures and chance values</td><td>The base record for each match</td></tr><tr><th scope="row">FIFA match reports</th><td>Physical performance: distance and speed, plus later matches</td><td>Date and team, checked against StatsBomb scores</td></tr><tr><th scope="row">American Soccer Analysis</th><td>Club performance: how the same players finish</td><td>Player name, used once and then dropped</td></tr><tr><th scope="row">International results</th><td>Opponent strength for every match</td><td>Date and both teams, allowing one day for time zones</td></tr></tbody></table></div>
   <p class="links"><span>In the code:</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/src/perfreview/transform.py">Joining the sources</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/sql/views.sql">SQL views</a></p>
 </section>
 
 <section class="wrap">
-  <h2>One method for both teams</h2>
-  <p style="margin-top:14px">The men’s and women’s teams go through identical definitions, checks and models. One settings file decides which team and tournaments are reviewed.</p>
-  <div class="cards"><div><h3>Compare with everyone</h3><p>Canada is measured against every other team in 492 international matches, not against a target I picked.</p></div><div><h3>Allow for the opponent</h3><p>Strength ratings use only results from before each match, so a rating never contains the result it helps explain.</p></div><div><h3>Test against luck</h3><p>Every shot is replayed 100,000 times to see how often chance alone gives a result this low.</p></div><div><h3>Check with later data</h3><p>The pattern was tested again on the 2026 World Cup, using a different provider.</p></div></div>
+  <h2>A shared, standardized approach across national teams</h2>
+  <p style="margin-top:14px">The men’s and women’s teams go through the same standardized analytical methods, so their results can be compared fairly. One settings file decides which team and tournaments are reviewed.</p>
+  <div class="cards"><div><h3>Independent and objective</h3><p>Canada is measured against every other team in 492 international matches, not against a target I picked.</p></div><div><h3>Allow for the opponent</h3><p>Strength ratings use only results from before each match, so a rating never contains the result it helps explain.</p></div><div><h3>Test against luck</h3><p>Every shot is replayed 100,000 times to see how often chance alone gives a result this low.</p></div><div><h3>Check with later data</h3><p>The pattern was tested again on the 2026 World Cup, using a different provider.</p></div></div>
   <p class="links"><span>In the code:</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/config/canada.yaml">Settings</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/src/perfreview/analysis.py">Analysis</a></p>
 </section>
 
 <section class="wrap">
-  <h2>What is checked on every load</h2>
-  <p style="margin-top:14px">12 of 13 passed. The remaining one is a warning, left visible on purpose: FIFA and StatsBomb count passes differently, by up to about 20%.</p>
+  <h2>Consistent, high-quality data</h2>
+  <p style="margin-top:14px">13 checks run every time data is loaded, and 12 passed on the last run. The remaining one is a warning, left visible on purpose: FIFA and StatsBomb count passes differently, by up to about 20%.</p>
   <div class="figure"><table class="words"><thead><tr><th scope="col">Check</th><th scope="col">If it fails</th><th scope="col">Result</th></tr></thead>
     <tbody><tr><td>FIFA and StatsBomb pass counts are within 10%</td><td>Raises a warning</td><td><b>Warning</b></td></tr><tr><td>Every FIFA report was read in full</td><td>Stops the load</td><td>Passed</td></tr><tr><td>Tables hold only the approved columns</td><td>Stops the load</td><td>Passed</td></tr><tr><td>Every match has an opponent strength rating</td><td>Stops the load</td><td>Passed</td></tr><tr><td>FIFA and StatsBomb agree on every score</td><td>Stops the load</td><td>Passed</td></tr><tr><td>Player distances add up to the team total</td><td>Stops the load</td><td>Passed</td></tr><tr><td>Goals match the official score in every match</td><td>Stops the load</td><td>Passed</td></tr><tr><td>No table is empty</td><td>Stops the load</td><td>Passed</td></tr><tr><td>No names, birth dates or body measurements</td><td>Stops the load</td><td>Passed</td></tr><tr><td>No duplicate records</td><td>Stops the load</td><td>Passed</td></tr><tr><td>Shot positions and values are possible</td><td>Stops the load</td><td>Passed</td></tr><tr><td>Every match has exactly two teams</td><td>Stops the load</td><td>Passed</td></tr><tr><td>Expected goals match real goals within 5%</td><td>Raises a warning</td><td>Passed</td></tr></tbody></table></div>
   <p class="links"><span>In the code:</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/src/perfreview/quality.py">Quality checks</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/tests">Tests</a></p>
 </section>
 
 <section class="wrap">
-  <h2>How the models were tested</h2>
-  <p style="margin-top:14px">Every model was tested on matches it had not seen, and none was trained on Canada’s shots. In the score below, 1.0 is perfect and 0.5 is a coin toss.</p>
+  <h2>Data science modelling</h2>
+  <p style="margin-top:14px">Statistical modelling and machine learning estimate what an average team would have done with the same shots. Every model was tested on matches it had not seen, and none was trained on Canada’s shots. In the score below, 1.0 is perfect and 0.5 is a coin toss.</p>
   <div class="figure"><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Model</th><th scope="col" class="t">Question</th><th scope="col">Shots</th><th scope="col">Score</th><th scope="col">Predicted</th><th scope="col">Actual</th></tr></thead>
     <tbody><tr><th scope="row">StatsBomb xG</th><td class="t">How good was the chance?</td><td>11,931</td><td>0.80</td><td>1,099</td><td>1,092</td></tr><tr><th scope="row">This project’s xG</th><td class="t">Does a second opinion agree?</td><td>11,931</td><td>0.78</td><td>1,093</td><td>1,092</td></tr><tr><th scope="row">Accuracy model</th><td class="t">Would others have hit the target?</td><td>11,931</td><td>0.67</td><td>3,746</td><td>3,746</td></tr><tr><th scope="row">Post-shot model</th><td class="t">How hard was it to save?</td><td>3,746</td><td>0.85</td><td>1,090</td><td>1,092</td></tr></tbody></table></div></div>
   <p>StatsBomb’s own xG model is slightly better than this project’s, so the review uses theirs. The main finding, that about 70% of the gap appears before the keeper is involved, also holds with two other model types: 65% and 73%.</p>
 </section>
 
 <section class="wrap">
-  <h2>Ready for the cloud, not yet proven there</h2>
-  <p style="margin-top:14px">The same code is set up for Azure SQL Database. A script creates the database in Canada with no passwords, one allowed network address and a hard stop at the free limit. The SQL has been checked for syntax, but none of this has run on live Azure yet.</p>
+  <h2>Cloud data platform: designed, not yet run live</h2>
+  <p style="margin-top:14px">The data platform and its engineering and analysis pipelines are designed to run on Azure SQL Database. A script creates the database in Canada with no passwords, one allowed network address and a hard stop at the free limit. The SQL has been checked for syntax, but none of this has run on live Azure yet.</p>
   <p class="links"><span>In the code:</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/infra/azure/deploy.ps1">Azure script</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/infra/azure/roles.sql">Access roles</a></p>
 </section>
 
 <section class="wrap">
-  <h2>Security, privacy and data rights</h2>
-  <div class="cards"><div><h3>No passwords</h3><p>The Azure setup uses short-lived Microsoft sign-in tokens. Password sign-in is switched off.</p></div><div><h3>Least access</h3><p>Separate roles for the administrator, the loader and the report reader, plus one allowed network address.</p></div><div><h3>No player names</h3><p>Names are used once, in memory, to match club records. Only team totals and charts are published.</p></div><div><h3>Provider terms respected</h3><p>StatsBomb does not allow its data to be passed on, so single-shot data stays out of the public code.</p></div><div><h3>A check that blocks personal data</h3><p>A load is rejected if it contains a name, birth date or body measurement.</p></div><div><h3>A closed page</h3><p>These pages load nothing from outside, set no cookies and have no trackers.</p></div></div>
+  <h2>Data governance, security and responsible use of player information</h2>
+  <div class="cards"><div><h3>No passwords</h3><p>The Azure setup uses short-lived Microsoft sign-in tokens. Password sign-in is switched off.</p></div><div><h3>Least access</h3><p>Separate roles for the administrator, the loader and the report reader, plus one allowed network address.</p></div><div><h3>No player names</h3><p>Names are used once, in memory, to match club records. Only team totals and charts are published.</p></div><div><h3>Data vendor terms respected</h3><p>StatsBomb does not allow its data to be passed on, so single-shot data stays out of the public code.</p></div><div><h3>A check that blocks personal data</h3><p>A load is rejected if it contains a name, birth date or body measurement.</p></div><div><h3>A closed page</h3><p>These pages load nothing from outside, set no cookies and have no trackers.</p></div></div>
   <p class="links"><span>In the code:</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/GOVERNANCE.md">Governance document</a></p>
 </section>
 
 <section class="wrap">
-  <h2>What would come next</h2>
-  <p style="margin-top:14px">With internal data and more time, these are the first things I would add.</p>
-  <ul class="plain"><li>One shared identifier for every player, because every other join depends on it.</li><li>Training, fitness and wellness data, with player consent and its own access list.</li><li>Automatic runs around camps and match days, with an alert when a check fails.</li></ul>
+  <h2>Where it could go next</h2>
+  <p style="margin-top:14px">The same foundation could support preparation, performance evaluation and player development across the national team pathway.</p>
+  <ul class="plain"><li>Training, player monitoring and player value data, joined to match data through one shared player identifier.</li><li>Youth national teams on the same methods, so progression to the senior teams can be followed over time.</li><li>Models for player performance and talent identification, built on larger samples with coaches and scouts involved.</li><li>Research questions co-created with universities, using data they are cleared to use.</li><li>Workshops and knowledge sharing, so staff can read and question the analysis themselves. The method is already packaged as a reusable AI skill.</li><li>One register of data vendors, with contracts, costs and renewal dates.</li></ul>
   <div class="note"><h3>With Microsoft Fabric, the review would be interactive</h3><p>In Fabric I would publish it as a report with slicers for tournament, year, men’s or women’s team, and opponent, so staff could answer their own questions. I don’t have a Fabric licence available, so the HTML page is a sample of the content.</p></div>
 </section>
 
 <section class="wrap"><div class="ai">
-  <h2>How AI was used, and what the checks caught</h2>
-<p>I chose the question, the sources and the direction, and I answer for the result. An AI assistant, Claude by Anthropic, wrote most of the code, ran the analysis and drafted the text, including the French.</p><p>AI makes mistakes that look finished. Three that were caught and fixed while building this:</p>  <ul class="plain"><li>Two source descriptions were cut off mid-sentence. A test comparing the English and French pages found it.</li><li>Rebuilding from a clean copy gave a different data fingerprint. The club data service changes its last decimals from call to call, so those values are now rounded.</li><li>Early progressive pass counts included corners and free kicks. The definition was tightened to open play, and the counts dropped.</li></ul>
+  <h2>AI coding tools: used, tested and corrected</h2>
+<p>I chose the question, the sources and the direction, and I answer for the result. An AI assistant, Claude by Anthropic, wrote most of the code, ran the analysis and drafted the text, including the French.</p><p>AI adds speed, but it makes mistakes that look finished, so its work has to be tested and corrected. Three examples from this project:</p>  <ul class="plain"><li>Two source descriptions were cut off mid-sentence. A test comparing the English and French pages found it.</li><li>Rebuilding from a clean copy gave a different data fingerprint. The club data service changes its last decimals from call to call, so those values are now rounded.</li><li>Early progressive pass counts included corners and free kicks. The definition was tightened to open play, and the counts dropped.</li></ul>
   <p style="margin-top:14px">The pages also refuse to build if the data stops supporting their main claims.</p>
 </div></section>
 </main>

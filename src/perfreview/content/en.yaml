@@ -3,7 +3,7 @@ file: index.html
 other: {file: fr.html, lang: fr, label: Français}
 title: Routledge Canada Soccer Application
 description: "An independent performance review of Canada's men's and women's national teams, built from four data sources."
-kicker: Independent performance review · Men's and women's national teams
+kicker: Independent, objective performance evaluation · Men's and women's national teams
 h1: Canada's missing goals were lost before the goalkeeper was involved
 lede: >-
   In {{ matches }} World Cup and Copa América matches, Canada took {{ j.both.shots }} shots worth about
@@ -101,7 +101,7 @@ limits:
   - StatsBomb's free data stops at the 2024 Copa América for the men and the 2023 World Cup for the women. Squads and staff have changed.
   - xG does not know everything, such as how a player's body was set or how fast the ball arrived.
   - "The post-shot value comes from this project's own model. It separates goals from saves well (AUC {{ n(models.post_shot_xg.auc, 2) }}), but it is not an industry standard."
-  - Public data has no training loads, injuries or wellness data. A national team would add those, with player consent and tight access.
+  - Public data has no training, player monitoring or player value data. A national team would add those, with responsible use of player information.
 sources_title: Data sources
 sources:
   - {n: StatsBomb open data, t: "{{ matches_total }} international matches and {{ '{:,}'.format(shots_total) }} shots, used as the benchmark", u: "https://github.com/statsbomb/open-data"}
@@ -110,7 +110,7 @@ sources:
   - {n: International football results, t: "Every senior result, turned into strength ratings", u: "https://github.com/martj42/international_results"}
 build:
   h: How this was built
-  t: A companion page covers the pipeline, checks, models, security and privacy behind this review.
+  t: A companion page covers the data infrastructure, standardized methods, modelling and data governance behind this review.
   link: See how it was built
   file: how-it-was-built.html
   nav: How it was built

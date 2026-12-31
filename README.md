@@ -30,6 +30,9 @@ opponent. I don't have a Fabric licence available, so the static HTML page, in E
 
 ## How it works
 
+The pipeline integrates match data, physical performance, club form and results into a single source of data truth, then applies
+the same standardized methods to both national teams.
+
 ```mermaid
 flowchart LR
   A[StatsBomb<br>events] --> T

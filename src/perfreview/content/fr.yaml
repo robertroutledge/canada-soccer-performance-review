@@ -3,7 +3,7 @@ file: fr.html
 other: {file: index.html, lang: en, label: English}
 title: "Routledge : candidature à Canada Soccer"
 description: "Une analyse indépendante de la performance des équipes nationales masculine et féminine du Canada, à partir de quatre sources de données."
-kicker: Analyse de performance indépendante · Équipes nationales masculine et féminine
+kicker: Évaluation indépendante et objective de la performance · Équipes nationales masculine et féminine
 h1: Les buts manquants du Canada se sont perdus avant même l'intervention du gardien
 lede: >-
   En {{ matches }} matchs de Coupe du monde et de Copa América, le Canada a tenté {{ j.both.shots }} tirs valant
@@ -103,7 +103,7 @@ limits:
   - Les données gratuites de StatsBomb s'arrêtent à la Copa América 2024 pour les hommes et à la Coupe du monde 2023 pour les femmes. Les effectifs et le personnel ont changé depuis.
   - Les xG ne savent pas tout, par exemple la position du corps ou la vitesse à laquelle le ballon arrive.
   - "La valeur après la frappe vient du modèle propre à ce projet. Il distingue bien les buts des arrêts (AUC de {{ n(models.post_shot_xg.auc, 2) }}), mais ce n'est pas une norme du milieu."
-  - Les données publiques ne contiennent ni charge d'entraînement, ni blessures, ni données de bien-être. Une équipe nationale les ajouterait, avec le consentement des joueurs et joueuses et un accès restreint.
+  - Les données publiques ne contiennent ni données d'entraînement, ni suivi, ni valeur des athlètes. Une équipe nationale les ajouterait, en utilisant ces renseignements de façon responsable.
 sources_title: Sources de données
 sources:
   - {n: Données ouvertes de StatsBomb, t: "{{ matches_total }} matchs internationaux et {{ '{:,}'.format(shots_total).replace(',', ' ') }} tirs, qui servent de référence", u: "https://github.com/statsbomb/open-data"}
@@ -112,7 +112,7 @@ sources:
   - {n: Résultats du football international, t: "Tous les résultats des équipes A, convertis en cotes de force", u: "https://github.com/martj42/international_results"}
 build:
   h: Comment c'est fait
-  t: Une page complémentaire présente le pipeline, les contrôles, les modèles, la sécurité et la confidentialité derrière cette analyse.
+  t: Une page complémentaire présente l'infrastructure de données, les méthodes normalisées, la modélisation et la gouvernance des données derrière cette analyse.
   link: Voir comment c'est fait
   file: comment-cest-fait.html
   nav: Comment c'est fait
