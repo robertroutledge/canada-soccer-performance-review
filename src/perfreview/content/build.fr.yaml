@@ -23,8 +23,8 @@ flow:
   - {h: Publier, t: "Lire les vues SQL, tester le texte et écrire le rapport interactif dans les deux langues"}
 flow_text: >-
   La dernière exécution a chargé {{ n(r.run.rows_loaded, 0) }} lignes. Une nouvelle exécution avec les mêmes données donne le même
-  résultat, ce que confirme une empreinte du contenu. Le code est conçu pour fonctionner avec SQLite sur
-  un portable ou avec Azure SQL Database dans le nuage.
+  résultat, ce que confirme une empreinte du contenu. Le même code fonctionne avec SQLite sur un portable
+  et avec Azure SQL Database dans le nuage.
 flow_links: [{t: Pipeline, u: src/perfreview}, {t: Base de données, u: src/perfreview/db.py}]
 join_title: Une source unique de vérité pour les données
 join_text: >-
@@ -72,8 +72,8 @@ check_names:
 checks_links: [{t: Contrôles de qualité, u: src/perfreview/quality.py}, {t: Tests, u: tests}]
 cloud_title: "Plateforme de données infonuagique : exécutée sur Azure"
 cloud_text: >-
-  Le 31 décembre 2026, la première version de cette plateforme de données et de ses pipelines a été exécutée du début à la fin sur une vraie
-  base Azure SQL Database hébergée au Canada. Cette exécution a chargé 27 830 lignes et donné les mêmes résultats que le portable. Un seul
+  Le 1er janvier 2027, cette plateforme de données et ses pipelines ont été exécutés du début à la fin sur une vraie base Azure SQL
+  Database hébergée au Canada. Cette exécution a chargé 27 830 lignes et donné les mêmes données et les mêmes pages que le portable. Un seul
   script crée la base de données et exécute le tout, sans mot de passe et avec un arrêt automatique à la limite gratuite. L'accès réseau
   s'ouvre pour l'exécution, puis se referme.
 cloud_links: [{t: Script Azure, u: infra/azure/cloudshell.sh}, {t: Rôles d'accès, u: infra/azure/roles.sql}]

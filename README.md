@@ -73,8 +73,8 @@ bash infra/azure/cloudshell.sh plan    # shows what would be created
 bash infra/azure/cloudshell.sh run     # creates the free database and runs the whole pipeline on it
 ```
 
-The first version ran from start to finish on live Azure SQL Database on December 31, 2026, with the same 27,830 rows and results as
-the local run. It uses the free tier with a hard stop at the monthly limit, Microsoft Entra sign-in with no passwords, and a firewall rule
+This ran from start to finish on live Azure SQL Database on January 1, 2027, with the same 27,830 rows, data and pages as the local
+run. It uses the free tier with a hard stop at the monthly limit, Microsoft Entra sign-in with no passwords, and a firewall rule
 for the Cloud Shell session only, which is removed afterwards. The default region is Canada East.
 For a Windows computer there is also [`deploy.ps1`](infra/azure/deploy.ps1), which has not been run yet.
 

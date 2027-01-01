@@ -23,8 +23,8 @@ flow:
   - {h: Publish, t: "Read SQL views, test the wording and write the interactive report in both languages"}
 flow_text: >-
   The last run loaded {{ '{:,}'.format(r.run.rows_loaded) }} rows. Running it again on the same data gives the same result,
-  confirmed by a content fingerprint. The code is written to run on SQLite on a
-  laptop or on Azure SQL Database in the cloud.
+  confirmed by a content fingerprint. The same code runs on SQLite on a laptop and
+  on Azure SQL Database in the cloud.
 flow_links: [{t: Pipeline, u: src/perfreview}, {t: Database, u: src/perfreview/db.py}]
 join_title: A single source of data truth
 join_text: >-
@@ -72,8 +72,8 @@ check_names:
 checks_links: [{t: Quality checks, u: src/perfreview/quality.py}, {t: Tests, u: tests}]
 cloud_title: "Cloud data platform: run live on Azure"
 cloud_text: >-
-  On December 31, 2026, the first version of this data platform and its pipelines ran from start to finish on a live Azure SQL Database
-  hosted in Canada. That run loaded 27,830 rows and gave the same results as the laptop. One script creates the database and runs
+  On January 1, 2027, this data platform and its pipelines ran from start to finish on a live Azure SQL Database hosted in Canada.
+  That run loaded 27,830 rows and gave the same data and pages as the laptop. One script creates the database and runs
   everything, with no passwords and a hard stop at the free limit. Network access opens for the run and closes afterwards.
 cloud_links: [{t: Azure script, u: infra/azure/cloudshell.sh}, {t: Access roles, u: infra/azure/roles.sql}]
 safe_title: Data governance, security and responsible use of player information

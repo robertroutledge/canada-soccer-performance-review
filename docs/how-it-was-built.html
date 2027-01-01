@@ -130,7 +130,7 @@ th.l,td.l{text-align:left}.nw{white-space:nowrap}
 <section class="wrap">
   <h2>Data infrastructure and pipeline</h2>
   <ol class="flow"><li><b>Collect</b>Four public sources, with downloads kept on the private side</li><li><b>Join and strip</b>Match teams, dates and players, then drop the names</li><li><b>Check</b>13 checks. A blocking failure stops here and keeps the last good data</li><li><b>Load</b>Replace all tables in one step, or none, and log the run</li><li><b>Publish</b>Read SQL views, test the wording and write the interactive report in both languages</li></ol>
-  <p>The last run loaded 27,830 rows. Running it again on the same data gives the same result, confirmed by a content fingerprint. The code is written to run on SQLite on a laptop or on Azure SQL Database in the cloud.</p>
+  <p>The last run loaded 27,830 rows. Running it again on the same data gives the same result, confirmed by a content fingerprint. The same code runs on SQLite on a laptop and on Azure SQL Database in the cloud.</p>
   <p class="links"><span>In the code:</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/src/perfreview">Pipeline</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/src/perfreview/db.py">Database</a></p>
 </section>
 
@@ -159,7 +159,7 @@ th.l,td.l{text-align:left}.nw{white-space:nowrap}
 
 <section class="wrap">
   <h2>Cloud data platform: run live on Azure</h2>
-  <p style="margin-top:14px">On December 31, 2026, the first version of this data platform and its pipelines ran from start to finish on a live Azure SQL Database hosted in Canada. That run loaded 27,830 rows and gave the same results as the laptop. One script creates the database and runs everything, with no passwords and a hard stop at the free limit. Network access opens for the run and closes afterwards.</p>
+  <p style="margin-top:14px">On January 1, 2027, this data platform and its pipelines ran from start to finish on a live Azure SQL Database hosted in Canada. That run loaded 27,830 rows and gave the same data and pages as the laptop. One script creates the database and runs everything, with no passwords and a hard stop at the free limit. Network access opens for the run and closes afterwards.</p>
   <p class="links"><span>In the code:</span><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/infra/azure/cloudshell.sh">Azure script</a><a href="https://github.com/robertroutledge/canada-soccer-performance-review/blob/main/infra/azure/roles.sql">Access roles</a></p>
 </section>
 
