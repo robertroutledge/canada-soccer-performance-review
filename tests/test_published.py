@@ -1,13 +1,13 @@
 """Guards on what the public sees: claims, privacy, licences and page security."""
+import gzip
 import json
 import re
 import subprocess
 
-import numpy as np
 import pytest
 import yaml
 
-from perfreview import analysis, quality, report
+from perfreview import quality, report
 from perfreview.common import ROOT
 
 SUMMARY = ROOT / "results" / "summary.json"
@@ -26,15 +26,35 @@ def test_every_written_claim_holds(summary):
 
 def test_a_false_claim_stops_the_build(summary):
     changed = json.loads(json.dumps(summary))
-    changed["journey"]["both"]["goals"] = 30
-    with pytest.raises(RuntimeError, match="fewer goals than expected"):
+    changed["overlap"]["goals"] = 1
+    with pytest.raises(RuntimeError, match="agree on every score"):
         report.build(changed)
 
 
-def test_simulation_matches_theory():
-    totals = analysis.simulate([0.1] * 100, np.random.default_rng(1))
-    assert totals.mean() == pytest.approx(10, abs=0.05)
-    assert totals.std() == pytest.approx(3, abs=0.05)
+def test_record_matches_the_raw_events(summary):
+    """Recount two matches from the provider's files with separate code. Skipped where they are not downloaded."""
+    files = {"Uruguay": "2024-07-14", "Cameroon": "2019-06-10"}
+    folder = ROOT / "data" / "cache" / "statsbomb"
+    if not folder.exists():
+        pytest.skip("needs the downloaded source files")
+    for opponent, date in files.items():
+        record = next(m for m in summary["records"] if m["date"] == date)
+        info = next(m for f in folder.glob("matches_*.json") for m in json.loads(f.read_text())
+                    if m["match_date"] == date and "Canada" in m["home_team"]["home_team_name"] + m["away_team"]["away_team_name"])
+        events = json.loads(gzip.decompress((folder / f"{info['match_id']}.json.gz").read_bytes()))
+        for side, ours in (("team", True), ("other", False)):
+            e = [x for x in events if ("Canada" in x["team"]["name"]) == ours and x["period"] < 5]
+            shots = [x for x in e if x["type"]["name"] == "Shot"]
+            passes = [x for x in e if x["type"]["name"] == "Pass"]
+            got = record[side]
+            assert got["shots"] == len(shots)
+            assert got["xg"] == pytest.approx(sum(x["shot"]["statsbomb_xg"] for x in shots), abs=1e-3)
+            assert got["np_xg"] == pytest.approx(sum(
+                x["shot"]["statsbomb_xg"] for x in shots if x["shot"]["type"]["name"] != "Penalty"), abs=1e-3)
+            assert got["shots_in_box"] == sum(x["location"][0] >= 102 and 18 <= x["location"][1] <= 62 for x in shots)
+            assert got["passes"] == len(passes)
+            assert got["final_third_passes"] == sum(x["location"][0] >= 80 for x in passes)
+            assert got["counterpressures"] == sum(x["type"]["name"] == "Pressure" and x.get("counterpress", False) for x in e)
 
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
@@ -44,7 +64,7 @@ def test_page_is_self_contained_and_locked_down(page):
     assert not re.search(r'(src|href)="(?!https://|data:|index\.html|fr\.html|how-it-was-built\.html|comment-cest-fait\.html)', html)
     assert not re.search(r'<(script|img|iframe|link)[^>]+(src)="http', html), "no outside requests"
     assert "Claude" in html and 'alt="StatsBomb"' in html
-    assert ('Fabric' in html) == (page.name in ('how-it-was-built.html', 'comment-cest-fait.html'))
+    assert 'Fabric' in html
     assert "Français" in html and "English" in html
     assert "{{" not in html and "nan" not in re.findall(r">([^<]*)<", html)
 
@@ -57,7 +77,18 @@ def test_both_languages_have_the_same_content(name):
         if isinstance(v, dict):
             return {k: shape(x) for k, x in v.items()}
         return [shape(x) for x in v] if isinstance(v, list) else None
-    assert shape(en) == shape(fr)
+    # English needs no country names translated. Everything else must match.
+    assert shape(en | {"countries": None}) == shape(fr | {"countries": None})
+
+
+def test_every_measure_is_defined_and_available(summary):
+    for lang in ("en", "fr"):
+        content = yaml.safe_load((ROOT / "src/perfreview/content" / f"{lang}.yaml").read_text())
+        worked_out = {"possession", "pass_rate", "field_tilt", "conversion"}
+        names = {m["k"] for m in content["measures"]}
+        assert len(content["measures"]) == 24, "the companion page gives this number"
+        assert names - worked_out <= set(summary["records"][0]["team"])
+        assert all(len(m["d"]) > 20 and m["g"] in content["groups"] for m in content["measures"])
 
 
 def test_every_code_link_leads_somewhere():

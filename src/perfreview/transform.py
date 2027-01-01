@@ -12,23 +12,6 @@ def standard_team(name: str, gender: str) -> str:
     return "China" if name == "China PR" and gender == "female" else name
 
 
-def link_ratings(matches: pd.DataFrame, history: pd.DataFrame) -> pd.DataFrame:
-    """Attach pre-match Elo ratings. Sources can differ by a day because of time zones."""
-    flipped = history.rename(columns={
-        "home_team": "away_team", "away_team": "home_team", "home_score": "away_score",
-        "away_score": "home_score", "home_elo": "away_elo", "away_elo": "home_elo"})
-    flipped = flipped.assign(home_edge=-history["home_edge"])
-    both = pd.concat([history, flipped], ignore_index=True).drop(columns=["home_score", "away_score"])
-    linked = []
-    for shift in (0, 1, -1):
-        day = pd.to_datetime(both["match_date"]) + pd.Timedelta(days=shift)
-        linked.append(matches.merge(both.assign(match_date=day.dt.strftime("%Y-%m-%d")),
-                                    on=["match_date", "gender", "home_team", "away_team"]))
-    ratings = pd.concat(linked).drop_duplicates("match_id")[
-        ["match_id", "home_elo", "away_elo", "home_edge"]]
-    return matches.merge(ratings, on="match_id", how="left")
-
-
 def build(config: dict) -> dict[str, pd.DataFrame]:
     """Run every extract and return the tables exactly as they will be stored."""
     team = config["team"]
@@ -42,7 +25,6 @@ def build(config: dict) -> dict[str, pd.DataFrame]:
             frame[column] = [standard_team(t, gender[m]) for t, m in zip(frame[column], frame["match_id"])]
 
     history = results.extract(config)["international_results"]
-    matches = link_ratings(matches, history)
 
     ours = shots[shots["team"] == team]
     shooters = ours.assign(gender=ours["match_id"].map(gender))[["player_id", "player", "gender"]]

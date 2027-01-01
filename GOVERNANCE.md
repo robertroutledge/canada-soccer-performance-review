@@ -7,15 +7,15 @@ What this project does today, and what would change if a national team used it w
 | Source | What the terms allow | What this repo does |
 |---|---|---|
 | [StatsBomb open data](https://github.com/statsbomb/open-data) | Publishing analysis with the StatsBomb logo. No redistribution of the data, no commercial use. | Publishes team totals, charts and code. Shot-level data stays in the git-ignored `data/` folder. |
-| [FIFA match reports](https://www.fifatrainingcentre.com/) | Private, non-commercial use. Display on your own site with credit and no implied endorsement ([terms](https://inside.fifa.com/legal/terms-of-service)). | Links to FIFA and shows a few credited team totals. PDFs are never republished, and no FIFA logo is used. |
-| [American Soccer Analysis](https://www.americansocceranalysis.com/) | Public API. | Publishes league-level totals only. |
-| [International results](https://github.com/martj42/international_results) | Public dataset. | Uses it to calculate ratings. |
+| [FIFA match reports](https://www.fifatrainingcentre.com/) | Private, non-commercial use. Display on your own site with credit and no implied endorsement ([terms](https://inside.fifa.com/legal/terms-of-service)). | Links to FIFA and shows credited team totals. PDFs are never republished, and no FIFA logo is used. |
+| [American Soccer Analysis](https://www.americansocceranalysis.com/) | Public API. | Stored privately. Not shown on the page. |
+| [International results](https://github.com/martj42/international_results) | Public dataset. | Checks every score against it. |
 
 This is a non-commercial portfolio project. Any paid or official use needs new agreements with the providers.
 
 ## Privacy
 
-- **Only what the question needs.** The question is about teams, so nothing about a named person is stored or published.
+- **Only what the page needs.** The page is about teams, so nothing about a named person is stored or published.
 - **Names stop early.** Club records are matched to shooters by name in memory. The name column is then dropped. A blocking
   check rejects any load that contains a name, birth date, nationality or body measurement.
 - **What stays in the private database.** StatsBomb's numeric player ID remains on shots and club totals. StatsBomb's public
@@ -47,7 +47,7 @@ This is a non-commercial portfolio project. Any paid or official use needs new a
 
 ## Use of AI
 
-An AI assistant (Claude, by Anthropic) wrote most of the code, ran the analysis and drafted the text, under Robert
+An AI assistant (Claude, by Anthropic) wrote most of the code, prepared the data and drafted the text, under Robert
 Routledge's direction. The project deals with that risk in three ways: calculations live in readable code, tests check them,
 and the written claims are checked against the data. No personal or confidential data was given to the assistant.
 

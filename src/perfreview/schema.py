@@ -37,8 +37,7 @@ sb_matches = Table(
     Column("competition", Unicode(60), nullable=False), Column("season", String(10), nullable=False),
     Column("gender", String(6), CheckConstraint("gender IN ('male','female')"), nullable=False),
     Column("match_date", String(10), nullable=False), Column("stage", String(40)),
-    _team("home_team"), _team("away_team"), *_i("home_score", "away_score"),
-    *_f("home_elo", "away_elo", "home_edge"))
+    _team("home_team"), _team("away_team"), *_i("home_score", "away_score"))
 
 sb_shots = Table(
     "sb_shots", metadata,
@@ -60,21 +59,21 @@ sb_team_match = Table(
     Column("match_id", Integer, ForeignKey("sb_matches.match_id"), primary_key=True, autoincrement=False),
     _team("team", primary_key=True), _team("opponent"), *_f("minutes"),
     *_i("own_goals_for", "passes", "passes_completed", "progressive_passes", "progressive_carries",
-        "box_entries", "pressures", "high_pressures", "buildup_passes", "high_def_actions"),
+        "box_entries", "crosses", "final_third_passes", "pressures", "high_pressures", "counterpressures",
+        "high_regains", "buildup_passes", "high_def_actions"),
     *_f("ppda"))
 
 international_results = Table(
     "international_results", metadata,
     Column("result_id", Integer, primary_key=True, autoincrement=False),
     Column("gender", String(6), nullable=False), Column("match_date", String(10), nullable=False),
-    _team("home_team"), _team("away_team"), *_f("home_score", "away_score", "home_elo", "away_elo"),
-    *_i("home_edge"))
+    _team("home_team"), _team("away_team"), *_f("home_score", "away_score"))
 
 fifa_team_match = Table(
     "fifa_team_match", metadata,
     Column("match_date", String(10), primary_key=True), Column("gender", String(6), primary_key=True),
     _team("team", primary_key=True), _team("opponent"), Column("tournament", String(30), nullable=False),
-    *_f("goals", "xg", "attempts", "on_target", "passes", "passes_completed", "line_breaks",
+    *_f("goals", "xg", "attempts", "on_target", "passes", "passes_completed", "crosses", "line_breaks",
         "final_third_receptions", "pressures", "forced_turnovers", "distance_km",
         "distance_from_players_km", "high_speed_km", "sprint_km"), *_i("players"))
 

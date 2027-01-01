@@ -40,6 +40,16 @@ def is_progressive(start, end) -> bool:
     return start[0] >= 48 and distance_to_goal(*end[:2]) <= 0.75 * distance_to_goal(*start[:2])
 
 
+def won_ball(event) -> bool:
+    """A loose ball recovered, a pass intercepted or a tackle won, with the ball kept."""
+    kind = event["type"]["name"]
+    if kind == "Ball Recovery":
+        return not event.get("ball_recovery", {}).get("recovery_failure", False)
+    detail = event.get(kind.lower(), {})
+    won = detail.get("outcome", {}).get("name") in ("Won", "Success", "Success In Play")
+    return won and (kind == "Interception" or kind == "Duel" and detail["type"]["name"] == "Tackle")
+
+
 def in_box(x: float, y: float) -> bool:
     return x >= 102 and 18 <= y <= 62
 
@@ -114,7 +124,8 @@ def parse_match(args) -> tuple[list[dict], list[dict]]:
         minutes += int(h) * 60 + int(m) + float(s) / 60
 
     keys = ("own_goals_for passes passes_completed progressive_passes progressive_carries "
-            "box_entries pressures high_pressures buildup_passes high_def_actions").split()
+            "box_entries crosses final_third_passes pressures high_pressures counterpressures "
+            "high_regains buildup_passes high_def_actions").split()
     rows = {t: dict.fromkeys(keys, 0) for t in teams}
     shots = []
     for e in events:
@@ -130,6 +141,8 @@ def parse_match(args) -> tuple[list[dict], list[dict]]:
             open_play = p.get("type", {}).get("name") not in DEAD_BALL_PASSES
             r["passes"] += 1
             r["passes_completed"] += done
+            r["final_third_passes"] += loc[0] >= 80
+            r["crosses"] += bool(open_play and p.get("cross"))
             r["buildup_passes"] += loc[0] < 72          # own 60%: the other side's pressing area
             if done and open_play:
                 r["progressive_passes"] += is_progressive(loc, end)
@@ -141,6 +154,8 @@ def parse_match(args) -> tuple[list[dict], list[dict]]:
         elif kind == "Pressure":
             r["pressures"] += 1
             r["high_pressures"] += loc[0] >= 80
+            r["counterpressures"] += bool(e.get("counterpress"))
+        r["high_regains"] += bool(loc) and loc[0] >= 80 and won_ball(e)
         if loc and loc[0] >= 48 and (
             kind in DEFENSIVE_ACTIONS or kind == "Duel" and e["duel"]["type"]["name"] == "Tackle"
         ):

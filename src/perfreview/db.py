@@ -15,7 +15,7 @@ import uuid
 
 import numpy as np
 import pandas as pd
-from sqlalchemy import create_engine, event, insert, text, update
+from sqlalchemy import create_engine, event, insert, inspect, text, update
 from sqlalchemy.engine import URL, Engine
 from sqlalchemy.exc import DBAPIError
 
@@ -69,6 +69,11 @@ def view_statements() -> list[str]:
 
 def init_db(engine: Engine) -> None:
     """Create tables and views. In Azure this needs the admin, not the pipeline's identity."""
+    found = inspect(engine)
+    stale = [t for t in DATA_TABLES if found.has_table(t.name)
+             and {c["name"] for c in found.get_columns(t.name)} != {c.name for c in t.columns}]
+    if stale:       # the design changed: rebuild the data tables and keep the run history
+        metadata.drop_all(engine, tables=DATA_TABLES)
     metadata.create_all(engine)
     with engine.begin() as connection:
         for statement in view_statements():

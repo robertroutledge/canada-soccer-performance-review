@@ -14,12 +14,9 @@ GRANT SELECT, INSERT, UPDATE ON dbo.pipeline_run          TO perfreview_loader; 
 GRANT SELECT, INSERT         ON dbo.quality_result        TO perfreview_loader;
 GO
 CREATE ROLE perfreview_reader;      -- the report: views only, no tables
-GRANT SELECT ON dbo.v_match_side     TO perfreview_reader;
-GRANT SELECT ON dbo.v_match_summary  TO perfreview_reader;
-GRANT SELECT ON dbo.v_shot           TO perfreview_reader;
+GRANT SELECT ON dbo.v_record         TO perfreview_reader;
+GRANT SELECT ON dbo.v_result         TO perfreview_reader;
 GRANT SELECT ON dbo.v_club_finishing TO perfreview_reader;
-GRANT SELECT ON dbo.v_club_player    TO perfreview_reader;
-GRANT SELECT ON dbo.v_fifa           TO perfreview_reader;
 GRANT SELECT ON dbo.v_last_run       TO perfreview_reader;
 GRANT SELECT ON dbo.v_last_quality   TO perfreview_reader;
 GO

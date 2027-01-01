@@ -54,8 +54,17 @@ def run_checks(t: dict[str, pd.DataFrame], config: dict) -> list[Check]:
     drift = shots["is_goal"].sum() / shots["xg"].sum() - 1
     add("xg_is_calibrated", abs(drift) < 0.05,
         f"{shots['is_goal'].sum()} goals from {shots['xg'].sum():.0f} xG ({drift:+.1%})", "warning")
-    unrated = matches["home_elo"].isna().sum()
-    add("every_match_has_ratings", unrated == 0, f"{unrated} matches without an opponent rating")
+    known = set()
+    for r in t["international_results"].itertuples():
+        # The same match can be a day apart between sources because of time zones, or list the teams the other way.
+        for day in (pd.Timestamp(r.match_date) + pd.Timedelta(days=d) for d in (-1, 0, 1)):
+            key = (day.strftime("%Y-%m-%d"), r.gender)
+            known |= {(*key, r.home_team, r.away_team, r.home_score, r.away_score),
+                      (*key, r.away_team, r.home_team, r.away_score, r.home_score)}
+    unmatched = [m.match_id for m in matches.itertuples() if (
+        m.match_date, m.gender, m.home_team, m.away_team, m.home_score, m.away_score) not in known]
+    add("scores_agree_with_results_data", not unmatched,
+        unmatched or f"All {len(matches)} matches have the same score in the results data")
 
     n = len(config["fifa_reports"]["files"])
     add("all_fifa_reports_parsed", len(reports) == 2 * n and reports[

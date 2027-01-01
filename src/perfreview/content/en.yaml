@@ -2,126 +2,113 @@ lang: en
 file: index.html
 other: {file: fr.html, lang: fr, label: Français}
 title: Routledge Canada Soccer Application
-description: "An independent performance review of Canada's men's and women's national teams, built from four data sources."
-kicker: Independent, objective performance evaluation · Men's and women's national teams
-h1: Canada's missing goals were lost before the goalkeeper was involved
+description: "Canada's match and physical performance data, organized into one record per match for the men's and women's national teams."
+kicker: Men's and women's national teams
+h1: Canada's performance data in one place
 lede: >-
-  In {{ matches }} World Cup and Copa América matches, Canada took {{ j.both.shots }} shots worth about
-  {{ n(j.both.xg, 0) }} goals. They scored {{ j.both.goals }}. Was it finishing, chance quality or luck?
+  Match data and physical performance from public sources, organized into one record for each match.
 men: Men
 women: Women
-men_scope: 2022 World Cup, 2024 Copa América · {{ adj.male.matches }} matches
-women_scope: 2019 and 2023 World Cups · {{ adj.female.matches }} matches
-map_title: Where Canada's shots crossed the goal line
-map_goal: Goal
-map_saved: Saved
-map_missed: Missed or hit the frame
-map_note: >-
-  Seen from the shooter's side. Not drawn: {{ map.blocked }} blocked shots and {{ map.hidden }} that went well
-  wide, high or short. Penalties are left out: Canada took
-  {{ pens.taken }} and scored none.
-short_title: The short answer
-short:
-  - q: Chance quality?
-    a: "No"
-    t: >-
-      The average chance was worth {{ n(p.male.canada.xg_per_shot, 2) }} goals for the men and
-      {{ n(p.female.canada.xg_per_shot, 2) }} for the women. Other teams average
-      {{ n(p.male.benchmark.xg_per_shot, 2) }} in both the men's and women's game.
-  - q: Finishing?
-    a: At these tournaments, yes
-    t: >-
-      Only {{ j.both.on_target }} shots hit the target. Other teams would have managed about
-      {{ n(j.both.expected_on_target, 0) }} from the same positions. Yet the same players finish normally for their clubs.
-  - q: Luck?
-    a: Probably part of it
-    t: >-
-      The men's accuracy came back at the 2026 World Cup. The women have not played a World Cup since,
-      so their pattern is still open.
-steps_title: Most of the gap opens as the shot is struck
-steps_text: >-
-  Each shot starts with a value based on the chance (expected goals, or xG). Once it is struck, it gets a new
-  value based on where it was heading. Blocked and off-target shots drop to zero. About
-  {{ pct(j.both.share_before_keeper) }} of Canada's shortfall appears at that point, before any save is made.
-step_1: Value of the chances
-step_2: Value once struck
-step_3: Goals scored
-unit_goals: goals
-rare_title: Both teams sit near the bottom for accuracy
-rare_text: >-
-  Each dot is a national team, placed by how many more or fewer shots it put on target than expected, per 100
-  shots. The expectation allows for distance, pressure, defenders in the way and the strength of the opponent.
-  Canada's women are the lowest of {{ rank.female.teams }} teams, and the men are third lowest of
-  {{ rank.male.teams }}.
-rare_axis_low: Fewer on target than expected
-rare_axis_high: More than expected
-rare_zero: As expected
-rare_caution: >-
-  If only chance were at work, {{ j.both.on_target }} or fewer on target would happen about
-  {{ one_in(j.both.p_on_target_or_fewer) }}. This was found by looking for it, so treat it as a strong lead, not proof.
-team: Team
-club_title: The same players finish normally for their clubs
-club_text: >-
-  Goals scored for every goal expected. A value of 1 means finishing exactly as expected. In their club careers,
-  the men who took these shots have {{ club.male.shooters_goals }} goals from {{ n(club.male.shooters_xg, 0) }} expected,
-  and the women have {{ club.female.shooters_goals }} from {{ n(club.female.shooters_xg, 0) }}. That argues against a lack
-  of finishing skill.
-club_a: For their clubs
-club_b: For Canada
-club_note: >-
-  The players behind {{ pct(club.male.xg_covered) }} of the men's chances and {{ pct(club.female.xg_covered) }} of the
-  women's have a club record in this data. Leagues in Europe, the Northern Super League and the Canadian Premier
-  League are not covered. Club figures use a different xG model.
-check_title: "The 2026 World Cup: accuracy recovered, scoring only partly"
-check_text: >-
-  FIFA's own match reports cover later matches, so they test the pattern with fresh data. The men put
-  {{ pct(f.male_2022.on_target_rate) }} of attempts on target in 2022 and {{ pct(f.male_2026.on_target_rate) }} in 2026.
-  Leaving out the 6–0 win over nine-man Qatar, it was {{ pct(f.male_2026_without_qatar.on_target_rate) }}.
-  But outside that match they scored {{ f.male_2026_without_qatar.goals }} goals from
-  {{ n(f.male_2026_without_qatar.xg, 1) }} expected.
-check_head: [Tournament, Matches, Attempts, On target, Goals, xG]
-check_rows: {male_2022: Men 2022, female_2023: Women 2023, male_2026: Men 2026, male_2026_without_qatar: Men 2026 without Qatar}
-check_note: >-
-  FIFA counts attempts differently from StatsBomb, so compare within this table only. Goals include opponents'
-  own goals. The 2022 and 2023 reports do not give xG.
-effort_title: Effort and territory were not the problem
-effort:
-  - v: "{{ ran_faster }} of {{ fifa_matches }}"
-    t: World Cup matches where Canada covered more high-speed distance than the opponent, some by small margins
-  - v: "{{ vol.male.canada.progressive_passes }}–{{ vol.male.opponents.progressive_passes }}"
-    t: Progressive passes, men against opponents
-  - v: "{{ vol.female.canada.progressive_passes }}–{{ vol.female.opponents.progressive_passes }}"
-    t: Progressive passes, women against opponents
-effort_text: >-
-  Allowing for who they played, both teams' balance of chances was also within the range you would expect from sides
-  of their strength.
-limits_title: What this cannot tell you
-limits:
-  - "The sample is small: {{ adj.male.matches }} men's and {{ adj.female.matches }} women's matches. At this rate it would take about {{ confirm }} shots, or roughly {{ confirm_matches }} matches, to confirm a gap this size."
-  - StatsBomb's free data stops at the 2024 Copa América for the men and the 2023 World Cup for the women. Squads and staff have changed.
-  - xG does not know everything, such as how a player's body was set or how fast the ball arrived.
-  - "The post-shot value comes from this project's own model. It separates goals from saves well (AUC {{ n(models.post_shot_xg.auc, 2) }}), but it is not an industry standard."
-  - Public data has no training, player monitoring or player value data. A national team would add those, with responsible use of player information.
-sources_title: Data sources
+team: Canada
+explore_title: Explore the data
+filter_team: Team
+filter_tournament: Tournament
+all_tournaments: All tournaments
+views: {summary: Summary, trend: Match by match, match: One match}
+views_label: View
+measure_label: Measure
+match_label: Match
+opponents: Opponents
+script_off: This section needs JavaScript. Every match is listed in the table below.
+ui:
+  matches: matches
+  match: match
+  won: [won, won]
+  drawn: [drawn, drawn]
+  lost: [lost, lost]
+  goals: "goals {a} for, {b} against"
+  average: Average per match
+  covered: "{a} of {b} matches"
+  missing: Not in the public data
+  none_trend: "No public source gives this measure for the matches chosen."
+  fifa_row: FIFA count
+  from_sb: "Counts from StatsBomb. {p}"
+  from_fifa: "Counts and physical data from FIFA. StatsBomb's free data does not cover this match."
+  phys_yes: Physical data from FIFA.
+  phys_no: No public physical data for this match.
+  open: Open this match
+  more: Show every measure
+  less: Show the main measures
+explore_note: >-
+  Scores are at the end of play, before any penalty shoot-out. “FIFA count” marks matches that StatsBomb's free data does not
+  cover. The two providers count differently, so compare across that line with care.
+all_title: Every match as a table
+all_head: [Date, Team, Tournament, Opponent, Score, Shots, On target, xG, Passes, Distance (km), Counts from]
+groups: {chances: Chances, ball: With the ball, press: Without the ball, physical: Physical performance}
+measures:
+  - {k: shots, g: chances, core: 1, n: Shots, s: StatsBomb or FIFA, d: "Every attempt at goal, penalties included. Shoot-outs are left out."}
+  - {k: shots_in_box, g: chances, core: 1, n: Shots from inside the box, s: StatsBomb, d: "Shots taken from inside the penalty area."}
+  - {k: on_target, g: chances, core: 1, n: Shots on target, s: StatsBomb or FIFA, d: "Shots that scored, or would have without a save."}
+  - {k: conversion, g: chances, core: 0, n: Goals per shot, s: StatsBomb or FIFA, d: "The team's goals divided by its shots. Includes opponents' own goals."}
+  - {k: xg, g: chances, core: 1, n: Expected goals (xG), s: StatsBomb or FIFA, d: "How many goals an average team would score from the same chances. FIFA's reports give it from 2026 only."}
+  - {k: np_xg, g: chances, core: 0, n: xG without penalties, s: StatsBomb, d: "Expected goals from everything except penalties."}
+  - {k: set_piece_xg, g: chances, core: 0, n: xG from set pieces, s: StatsBomb, d: "Expected goals from attacks that began with a corner, free kick or throw-in. Penalties are left out."}
+  - {k: possession, g: ball, core: 1, n: Possession, s: StatsBomb or FIFA, d: "Share of both teams' passes. Worked out the same way from either source, so it differs from FIFA's own possession figure."}
+  - {k: passes, g: ball, core: 0, n: Passes, s: StatsBomb or FIFA, d: "Passes attempted. StatsBomb counts more than FIFA in every shared match."}
+  - {k: pass_rate, g: ball, core: 1, n: Passes completed, s: StatsBomb or FIFA, d: "Share of passes that reached a teammate. Averages count every pass equally."}
+  - {k: progressive_passes, g: ball, core: 1, n: Progressive passes, s: StatsBomb, d: "Completed open-play passes that start outside a team's own 40% of the pitch and end at least 25% closer to goal."}
+  - {k: progressive_carries, g: ball, core: 0, n: Progressive carries, s: StatsBomb, d: "The same rule for running with the ball, over at least 5 yards."}
+  - {k: field_tilt, g: ball, core: 0, n: Field tilt, s: StatsBomb, d: "Share of both teams' passes that start in the attacking third. It shows where the match was played."}
+  - {k: box_entries, g: ball, core: 1, n: Entries into the box, s: StatsBomb, d: "Open-play passes and carries that start outside the penalty area and end inside it."}
+  - {k: crosses, g: ball, core: 0, n: Crosses, s: StatsBomb, d: "Open-play balls played into the area from wide. FIFA counts many more, so its figures are not used."}
+  - {k: line_breaks, g: ball, core: 0, n: Line breaks, s: FIFA, d: "Completed passes that go through or around a line of opponents, as FIFA counts them."}
+  - {k: pressures, g: press, core: 1, n: Pressures, s: StatsBomb, d: "Times a player closed down an opponent who had, or was receiving, the ball."}
+  - {k: high_pressures, g: press, core: 0, n: High pressures, s: StatsBomb, d: "Pressures in the third of the pitch nearest the opponent's goal."}
+  - {k: counterpressures, g: press, core: 0, n: Counterpressures, s: StatsBomb, d: "Pressures within five seconds of losing the ball."}
+  - {k: high_regains, g: press, core: 1, n: Regains in the final third, s: StatsBomb, d: "Loose balls recovered, passes intercepted and tackles won in the third nearest the opponent's goal."}
+  - {k: ppda, g: press, core: 1, n: Passes allowed per defensive action, s: StatsBomb, d: "Opponent passes in their own 60% of the pitch, divided by this team's tackles, interceptions and fouls there. A lower number means more pressing. Often called PPDA."}
+  - {k: distance_km, g: physical, core: 1, n: Distance (km), s: FIFA, d: "Distance covered by the whole team."}
+  - {k: high_speed_km, g: physical, core: 1, n: High-speed distance (km), s: FIFA, d: "Team distance above 20 km/h for men and 19 km/h for women. FIFA sets these limits, so do not compare the two teams."}
+  - {k: sprint_km, g: physical, core: 1, n: Sprint distance (km), s: FIFA, d: "Team distance above 25 km/h for men and 23 km/h for women. The same caution applies."}
+sources_title: What is connected
+sources_text: Four public sources are joined in one database.
+sources_head: [Data, What it holds, Coverage, Source]
+state: {full: Connected, part: Partly connected}
 sources:
-  - {n: StatsBomb open data, t: "{{ matches_total }} international matches and {{ '{:,}'.format(shots_total) }} shots, used as the benchmark", u: "https://github.com/statsbomb/open-data"}
-  - {n: FIFA Training Centre match reports, t: "Distance, speed and shot counts for {{ fifa_matches }} Canada matches", u: "https://www.fifatrainingcentre.com/"}
-  - {n: American Soccer Analysis, t: "Club finishing in MLS, NWSL and other North American leagues", u: "https://www.americansocceranalysis.com/"}
-  - {n: International football results, t: "Every senior result, turned into strength ratings", u: "https://github.com/martj42/international_results"}
+  - {n: Match data, t: "Shots, passes, pressures and chance values", s: full, c: "{{ cover.matches }} of {{ cover.matches }} matches: {{ cover.statsbomb }} from StatsBomb, {{ cover.fifa_only }} from FIFA", p: StatsBomb and FIFA}
+  - {n: Physical performance, t: "Distance and speed, as team totals", s: part, c: "{{ cover.physical }} of {{ cover.matches }} matches, World Cups only", p: FIFA}
+  - {n: Results, t: "Scores of senior internationals, friendlies included", s: full, c: "{{ cover.results }} Canada matches since {{ cover.since }}. Used here to check the scores", p: International results}
+  - {n: Club performance, t: "Shooting totals for Canadians at their clubs", s: part, c: "Six North American leagues. In the database, but not shown in this report", p: American Soccer Analysis}
+terms_title: What each measure means
+terms_text: >-
+  These are measures that professional analysts commonly use and that free data can supply for these matches. Each one has one written
+  definition and is calculated in one place.
+terms_missing: >-
+  Also common in professional football, but not in this data: accelerations and decelerations, space control, possession value, and load or
+  top speed for each player. Most need tracking data, GPS or a licence.
+terms_head: [Measure, Definition, Source]
+credits_title: Data sources
+credits:
+  - {n: StatsBomb open data, t: "Match events for {{ cover.statsbomb }} Canada matches", u: "https://github.com/statsbomb/open-data"}
+  - {n: FIFA Training Centre match reports, t: "Physical data and counts for {{ cover.physical }} Canada matches", u: "https://www.fifatrainingcentre.com/"}
+  - {n: American Soccer Analysis, t: "Club totals in six North American leagues, in the database only", u: "https://www.americansocceranalysis.com/"}
+  - {n: International football results, t: "Scores of senior internationals, used to check the other sources", u: "https://github.com/martj42/international_results"}
 build:
   h: How this was built
-  t: A companion page covers the data infrastructure, standardized methods, modelling and data governance behind this review.
+  t: A companion page covers the data infrastructure, pipelines, cloud platform, quality checks and data governance behind this page.
   link: See how it was built
   file: how-it-was-built.html
   nav: How it was built
+fabric:
+  h: With Microsoft Fabric, this would be a live report
+  t: >-
+    I don't have a Fabric licence available, so this HTML page is a sample with basic filters. In Fabric it would refresh by itself,
+    have slicers for tournament, year, team and opponent, and show each person only the data they are cleared to see.
 ai_title: Yes, AI helped make this
 ai:
   - >-
-    I chose the question, the sources and the direction, and I answer for the result. An AI assistant, Claude by
-    Anthropic, wrote most of the code, ran the analysis and drafted this text.
-  - >-
-    The numbers come from code you can read and rerun, not from the AI's memory, and the page will not build if the
-    data stops supporting its main claims.
+    I chose the sources, the structure and the direction, and I answer for the result. An AI assistant, Claude by Anthropic, wrote
+    most of the code and drafted this text. The numbers come from code you can read and rerun, not from the AI's memory.
   - >-
     As for the French version: my own French is still warming up on the touchline, so AI took that shift.
     Corrections are very welcome.
@@ -131,8 +118,5 @@ foot: >-
 code: See the code
 data_by: Match data provided by
 data_updated: Data loaded {{ loaded }}
-table_toggle: Show the numbers as a table
-table_gap: Difference per 100 shots
-table_shots: Shots
-table_on: On target
-table_exp: Expected
+tournaments: {World Cup: World Cup, Copa America: Copa América}
+countries: {}

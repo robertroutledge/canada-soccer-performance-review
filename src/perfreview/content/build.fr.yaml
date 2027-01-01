@@ -2,30 +2,29 @@ lang: fr
 file: comment-cest-fait.html
 other: {file: how-it-was-built.html, lang: en, label: English}
 title: "Routledge : candidature à Canada Soccer"
-description: "Comment l'analyse de performance du Canada a été réalisée, des données brutes à la page finale."
-kicker: Complément à l'analyse de performance du Canada
-back: {file: fr.html, label: "L'analyse de performance"}
-h1: Comment l'analyse a été réalisée
+description: "Comment la page des données de performance du Canada a été réalisée, des données brutes au rapport final."
+kicker: Complément aux données de performance du Canada
+back: {file: fr.html, label: Le rapport}
+h1: Comment le rapport a été réalisé
 lede: >-
-  L'ingénierie des données, la modélisation et les données de performance, réunies pour répondre à une question de football.
+  L'ingénierie des données et les données de performance, réunies pour que le personnel trouve ce dont il a besoin.
   Voici comment les pièces s'assemblent, ce qui a été vérifié et ce qui pourrait suivre.
 see: "Dans le code :"
-start_title: Tout part d'un problème de football
+start_title: But du rapport
 start_text: >-
-  La question est venue en premier : pourquoi les équipes nationales du Canada ont-elles marqué moins de buts que ne le valaient
-  leurs occasions ? Les données, les modèles et les outils ont été choisis pour y répondre, puis traduits en information utile aux
-  entraîneurs, aux joueurs et joueuses et aux décideurs, sans bagage en statistique.
+  Ce rapport se veut une démonstration rapide de la façon dont je peux intégrer de l'information de différentes sources pour fournir une
+  source de vérité, et présenter les données de manière facile à comprendre.
 flow_title: Infrastructure de données et pipeline
 flow:
   - {h: Recueillir, t: "Quatre sources publiques, dont les fichiers téléchargés restent privés"}
   - {h: Réunir et épurer, t: "Associer équipes, dates et joueurs, puis supprimer les noms"}
   - {h: Vérifier, t: "{{ checks.total }} contrôles. Un échec bloquant arrête tout et conserve les dernières bonnes données"}
   - {h: Charger, t: "Remplacer toutes les tables d'un coup, ou aucune, et consigner l'exécution"}
-  - {h: Analyser et publier, t: "Lire les vues SQL, exécuter les modèles, tester le texte, écrire les pages"}
+  - {h: Publier, t: "Lire les vues SQL, tester le texte et écrire le rapport interactif dans les deux langues"}
 flow_text: >-
   La dernière exécution a chargé {{ n(r.run.rows_loaded, 0) }} lignes. Une nouvelle exécution avec les mêmes données donne le même
-  résultat, ce que confirme une empreinte du contenu. Le même code fonctionne avec SQLite sur un portable et avec
-  Azure SQL Database dans le nuage, avec les mêmes résultats.
+  résultat, ce que confirme une empreinte du contenu. Le code est conçu pour fonctionner avec SQLite sur
+  un portable ou avec Azure SQL Database dans le nuage.
 flow_links: [{t: Pipeline, u: src/perfreview}, {t: Base de données, u: src/perfreview/db.py}]
 join_title: Une source unique de vérité pour les données
 join_text: >-
@@ -36,19 +35,19 @@ join_head: [Source, Ce qu'elle apporte, Comment elle se joint]
 join:
   - {a: Événements StatsBomb, b: "Données de match : tirs, passes, pressions et valeur des occasions", c: "La fiche de base de chaque match"}
   - {a: Rapports de match de la FIFA, b: "Performance physique : distances et vitesses, et matchs plus récents", c: "Date et équipe, avec vérification des scores de StatsBomb"}
-  - {a: American Soccer Analysis, b: "Rendement en club : la finition des mêmes joueurs et joueuses", c: "Nom, utilisé une fois puis supprimé"}
-  - {a: Résultats internationaux, b: "Force de l'adversaire à chaque match", c: "Date et deux équipes, avec un jour de tolérance pour les fuseaux horaires"}
+  - {a: American Soccer Analysis, b: "Rendement en club : totaux de tirs et de buts des joueurs canadiens et joueuses canadiennes, conservés dans la base de données", c: "Nom, utilisé une fois puis supprimé"}
+  - {a: Résultats internationaux, b: "Le score de chaque match, pour vérifier les autres sources", c: "Date et deux équipes, avec un jour de tolérance pour les fuseaux horaires"}
 join_links: [{t: Jonction des sources, u: src/perfreview/transform.py}, {t: Vues SQL, u: sql/views.sql}]
 method_title: Une approche commune et normalisée pour les équipes nationales
 method_text: >-
-  Les équipes masculine et féminine passent par les mêmes méthodes d'analyse normalisées, ce qui permet de comparer équitablement
-  leurs résultats. Un seul fichier de réglages détermine l'équipe et les tournois analysés.
+  Les équipes masculine et féminine passent par le même pipeline, les mêmes mesures et les mêmes contrôles. Un seul fichier de réglages
+  détermine l'équipe et les tournois inclus.
 method:
-  - {h: Indépendante et objective, t: "Le Canada est comparé à toutes les autres équipes dans {{ matches_total }} matchs internationaux, et non à une cible que j'aurais choisie."}
-  - {h: Tenir compte de l'adversaire, t: "Les cotes de force n'utilisent que les résultats antérieurs à chaque match. Une cote ne contient donc jamais le résultat qu'elle aide à expliquer."}
-  - {h: Mettre à l'épreuve du hasard, t: "Chaque tir est rejoué 100 000 fois pour voir à quelle fréquence le hasard seul donne un résultat aussi bas."}
-  - {h: Vérifier avec des données plus récentes, t: "La tendance a été testée de nouveau sur la Coupe du monde 2026, avec un autre fournisseur."}
-method_links: [{t: Réglages, u: config/canada.yaml}, {t: Analyse, u: src/perfreview/analysis.py}]
+  - {h: Une fiche par match ou séance d'entraînement, t: "Une seule vue SQL réunit les sources. Elle fixe le fournisseur de chaque chiffre : la règle n'est écrite qu'une fois. Seuls les matchs sont chargés aujourd'hui. Les séances d'entraînement suivraient le même modèle."}
+  - {h: Une définition par mesure, t: "Les définitions de la page accompagnent les noms, dans les deux langues. Quand les règles d'un fournisseur diffèrent entre les hommes et les femmes, la page le dit."}
+  - {h: Des sources séparées quand elles divergent, t: "StatsBomb et la FIFA ne comptent pas tout de la même façon. Chaque match indique sa source, et les centres viennent d'une seule source."}
+  - {h: Les mesures des professionnels, t: "Le rapport en compte 24 : occasions, possession, pressing et course. La page nomme ce que les données gratuites ne fournissent pas, au lieu de le taire."}
+method_links: [{t: Fiche de match, u: sql/views.sql}, {t: Réglages, u: config/canada.yaml}, {t: Définitions des mesures, u: src/perfreview/content/fr.yaml}]
 checks_title: Des données cohérentes et de qualité
 checks_text: >-
   {{ checks.total }} contrôles s'exécutent à chaque chargement, et {{ checks.passed }} ont réussi la dernière fois. Le dernier est un avertissement, laissé visible volontairement : la FIFA et
@@ -59,7 +58,7 @@ outcome: {pass: Réussi, fail: Avertissement}
 check_names:
   all_fifa_reports_parsed: Chaque rapport de la FIFA a été lu en entier
   columns_match_schema: Les tables ne contiennent que les colonnes approuvées
-  every_match_has_ratings: Chaque match a une cote de force de l'adversaire
+  scores_agree_with_results_data: Chaque score correspond aux données de résultats
   fifa_and_statsbomb_agree_on_goals: La FIFA et StatsBomb concordent sur tous les scores
   fifa_and_statsbomb_agree_on_passes: Les nombres de passes de la FIFA et de StatsBomb diffèrent de moins de 10 %
   fifa_player_sum_equals_team_distance: Les distances individuelles correspondent au total de l'équipe
@@ -71,33 +70,18 @@ check_names:
   two_teams_per_match: Chaque match compte exactement deux équipes
   xg_is_calibrated: Les buts attendus correspondent aux buts réels à 5 % près
 checks_links: [{t: Contrôles de qualité, u: src/perfreview/quality.py}, {t: Tests, u: tests}]
-models_title: Modélisation en science des données
-models_text: >-
-  La modélisation statistique et l'apprentissage automatique estiment ce qu'une équipe moyenne aurait fait des mêmes tirs. Chaque
-  modèle a été testé sur des matchs qu'il n'avait jamais vus, et aucun n'a été entraîné avec les tirs du Canada. Dans la
-  note ci-dessous, 1,0 est parfait et 0,5 équivaut à un tirage à pile ou face.
-models_head: [Modèle, Question, Tirs, Note, Prévu, Réel]
-models_rows:
-  - {k: statsbomb_xg, n: xG de StatsBomb, q: "Quelle était la qualité de l'occasion ?"}
-  - {k: own_xg, n: xG de ce projet, q: "Un deuxième avis concorde-t-il ?"}
-  - {k: on_target, n: Modèle de précision, q: "D'autres auraient-ils cadré ?"}
-  - {k: post_shot_xg, n: Modèle après la frappe, q: "Le tir était-il difficile à arrêter ?"}
-models_note: >-
-  Le modèle xG de StatsBomb est un peu meilleur que celui de ce projet, et c'est donc le leur que l'analyse utilise. Le résultat principal,
-  soit qu'environ {{ pct(j.both.share_before_keeper) }} de l'écart apparaît avant l'intervention du gardien, tient aussi avec deux
-  autres types de modèles : {{ pct(r.robustness.random_forest) }} et {{ pct(r.robustness.logistic) }}.
 cloud_title: "Plateforme de données infonuagique : exécutée sur Azure"
 cloud_text: >-
-  Le 31 décembre 2026, la plateforme de données et ses pipelines d'ingénierie et d'analyse ont été exécutés du début à la fin sur
-  une vraie base Azure SQL Database hébergée au Canada. Cette exécution a chargé les mêmes 27 830 lignes que la version sur portable,
-  avec la même empreinte du contenu et les mêmes résultats. Un seul script crée la base de données et exécute le tout, sans mot de
-  passe et avec un arrêt automatique à la limite gratuite. L'accès réseau s'ouvre pour l'exécution, puis se referme.
+  Le 31 décembre 2026, la première version de cette plateforme de données et de ses pipelines a été exécutée du début à la fin sur une vraie
+  base Azure SQL Database hébergée au Canada. Cette exécution a chargé 27 830 lignes et donné les mêmes résultats que le portable. Un seul
+  script crée la base de données et exécute le tout, sans mot de passe et avec un arrêt automatique à la limite gratuite. L'accès réseau
+  s'ouvre pour l'exécution, puis se referme.
 cloud_links: [{t: Script Azure, u: infra/azure/cloudshell.sh}, {t: Rôles d'accès, u: infra/azure/roles.sql}]
 safe_title: Gouvernance des données, sécurité et utilisation responsable des renseignements sur les joueurs et joueuses
 safe:
   - {h: Aucun mot de passe, t: "La configuration Azure utilise des jetons Microsoft de courte durée. La connexion par mot de passe est désactivée."}
   - {h: Accès minimal, t: "La base de données n'accepte aucune connexion réseau entre les exécutions. Des rôles distincts pour le chargement et la lecture sont prêts pour le jour où d'autres personnes auront besoin d'un accès."}
-  - {h: Aucun nom, t: "Les noms servent une seule fois, en mémoire, à retrouver les statistiques en club. Seuls des totaux d'équipe et des graphiques sont publiés."}
+  - {h: Aucun nom, t: "Les noms servent une seule fois, en mémoire, à retrouver les statistiques en club. Seuls des totaux d'équipe sont publiés."}
   - {h: Respect des conditions des fournisseurs, t: "StatsBomb ne permet pas de transmettre ses données. Les données de chaque tir restent donc hors du code public."}
   - {h: Un contrôle qui bloque les renseignements personnels, t: "Un chargement est refusé s'il contient un nom, une date de naissance ou une mesure corporelle."}
   - {h: Une page fermée, t: "Ces pages ne chargent rien de l'extérieur et n'ont ni témoins (cookies) ni traceurs."}
@@ -109,26 +93,25 @@ next:
   - "Les équipes nationales jeunesse, avec les mêmes méthodes, pour suivre la progression vers les équipes seniors."
   - "Des modèles de performance individuelle et de détection de talents, fondés sur de plus grands échantillons et sur l'avis des entraîneurs et des recruteurs."
   - "Des questions de recherche élaborées avec des universités, à partir de données qu'elles ont le droit d'utiliser."
-  - "Des ateliers et un partage des connaissances, pour que le personnel puisse lire et questionner l'analyse. La méthode est déjà offerte comme compétence d'IA réutilisable."
+  - "Des ateliers et un partage des connaissances, pour que le personnel puisse lire et questionner les données. La méthode est déjà offerte comme compétence d'IA réutilisable."
   - "Un registre des fournisseurs de données, avec les contrats, les coûts et les dates de renouvellement."
 fabric:
-  h: Avec Microsoft Fabric, l'analyse serait interactive
+  h: Avec Microsoft Fabric, ce serait un rapport en direct
   t: >-
-    Dans Fabric, je la publierais avec des segments (filtres) par tournoi, année, équipe masculine ou féminine et adversaire, pour
-    que le personnel puisse répondre à ses propres questions. Comme je n'ai pas de licence Fabric, la page HTML sert d'exemple du
-    contenu.
+    Les filtres de la page sont un exemple. Dans Fabric, je publierais un rapport en direct avec des segments (filtres) par tournoi, année, équipe
+    masculine ou féminine et adversaire, une actualisation planifiée et un accès selon le rôle. Comme je n'ai pas de licence Fabric, voici une version HTML.
 ai_title: "Outils de programmation par IA : utilisés, testés et corrigés"
 ai:
   - >-
-    J'ai choisi la question, les sources et l'orientation, et je réponds du résultat. Un assistant d'IA, Claude d'Anthropic, a
-    écrit la majeure partie du code, effectué l'analyse et rédigé le texte, y compris en français.
+    J'ai choisi les sources, la structure et l'orientation, et je réponds du résultat. Un assistant d'IA, Claude d'Anthropic, a
+    écrit la majeure partie du code, préparé les données et rédigé le texte, y compris en français.
   - "L'IA fait gagner du temps, mais elle commet des erreurs qui ont l'air d'un travail fini. Il faut donc tester et corriger son travail. Trois exemples tirés de ce projet :"
 ai_caught:
   - "Deux descriptions de sources étaient coupées au milieu de la phrase. Un test qui compare les pages anglaise et française l'a révélé."
   - "Une reconstruction à partir d'une copie vierge donnait une empreinte différente. Le service de données de club change ses dernières décimales d'un appel à l'autre, et ces valeurs sont donc maintenant arrondies."
   - "Les premiers décomptes de passes progressives comprenaient les corners et les coups francs. La définition se limite maintenant au jeu ouvert, et les chiffres ont baissé."
 ai_end: >-
-  De plus, les pages refusent de se générer si les données ne soutiennent plus leurs conclusions principales.
+  De plus, les pages refusent de se générer si les données ne soutiennent plus ce qu'elles affirment.
 foot: >-
   Par Robert Routledge. Projet de portfolio indépendant, sans affiliation avec Canada Soccer, la FIFA ou les fournisseurs
   de données, et sans leur approbation. Usage non commercial uniquement.

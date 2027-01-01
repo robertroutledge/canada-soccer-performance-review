@@ -19,6 +19,7 @@ PAIR = NUM + r"(?:\s*\((\d+)\))?"
 STATS = {
     "goals": r"Goals", "xg": r"xG \(Expected Goals\)",
     "attempts": r"Attempts at Goal \(On Target\)", "passes": r"Total Passes \(Complete\)",
+    "crosses": r"Crosses",
     "line_breaks": r"Completed Line Breaks", "final_third_receptions": r"Receptions in the Final Third",
     "pressures": r"Defensive Pressures Applied \(Direct Pressures\)",
     "forced_turnovers": r"Forced Turnovers",

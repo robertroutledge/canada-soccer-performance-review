@@ -1,5 +1,4 @@
 """Parsing rules, on small invented examples. No provider data is stored in this repo."""
-import pandas as pd
 import pytest
 
 from perfreview.extract import asa, fifa, results, statsbomb as sb
@@ -62,15 +61,3 @@ def test_club_and_country_names_match():
     assert asa.same_player("Cloe Lacasse", "Cloé Zoé Eyja Lacasse")
     assert not asa.same_player("Jonathan Osorio", "Jonathan David")
     assert not asa.same_player("Quinn", "Rebecca Quinn"), "one name is not enough to be sure"
-
-
-def test_elo_uses_only_earlier_results():
-    games = pd.DataFrame([
-        dict(date="2020-01-01", home_team="A", away_team="B", home_score=3, away_score=0,
-             tournament="Friendly", neutral=True),
-        dict(date="2020-02-01", home_team="A", away_team="B", home_score=0, away_score=0,
-             tournament="Friendly", neutral=False)])
-    h = results.elo_history(games)
-    assert h.loc[0, "home_elo"] == h.loc[0, "away_elo"] == 1500
-    assert h.loc[1, "home_elo"] > 1500 > h.loc[1, "away_elo"]
-    assert h.loc[1, "home_elo"] + h.loc[1, "away_elo"] == pytest.approx(3000)

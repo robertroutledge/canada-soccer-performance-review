@@ -1,37 +1,36 @@
 # Routledge Canada Soccer Application
 
-## Canada performance review
+## Canada's performance data in one place
 
-**Canada's men and women both scored about half the goals their chances were worth. Was it finishing, chance quality or luck?**
+**Match data and physical performance from public sources, organized into one record per match for the men's and women's
+national teams.**
 
 | | English | Français |
 |---|---|---|
-| **The performance review** | [Read](https://robertroutledge.github.io/canada-soccer-performance-review/) | [Lire](https://robertroutledge.github.io/canada-soccer-performance-review/fr.html) |
+| **The data** | [Open](https://robertroutledge.github.io/canada-soccer-performance-review/) | [Ouvrir](https://robertroutledge.github.io/canada-soccer-performance-review/fr.html) |
 | **How it was built** | [Read](https://robertroutledge.github.io/canada-soccer-performance-review/how-it-was-built.html) | [Lire](https://robertroutledge.github.io/canada-soccer-performance-review/comment-cest-fait.html) |
 
 An independent portfolio project by Robert Routledge. Not affiliated with or endorsed by Canada Soccer, FIFA or any data
 provider.
 
-## The answer in brief
+## What you can do with it
 
-Over 16 World Cup and Copa América matches, leaving out penalties:
+- **Summary:** averages for Canada and its opponents, for one tournament or all of them.
+- **Match by match:** one measure across every match.
+- **One match:** every measure for one game, side by side.
 
-- **Chance quality was normal**, so that is not the cause.
-- **Accuracy was the problem.** 47 of 200 shots hit the target. Other teams would have managed about 63.
-- **Finishing skill looks fine.** The same players score at the expected rate for their North American clubs.
-- **The men's accuracy recovered** at the 2026 World Cup, which suggests part of it was a bad run. The women's is untested.
-
-The samples are small. The report says what they can and cannot support.
+The page presents the data and leaves the conclusions to coaches and staff. It also shows what is connected and
+what each measure means. Club and results data are in the database: results check every score, and club totals are not shown.
 
 ## About the format
 
-With Microsoft Fabric, this would be an interactive report with slicers for tournament, year, men's or women's team, and
-opponent. I don't have a Fabric licence available, so the static HTML page, in English and French, is a sample of the content.
+With Microsoft Fabric, this would be a live report with slicers for tournament, year, men's or women's team, and opponent, a
+scheduled refresh and access by role. I don't have a Fabric licence available, so the HTML page is a sample with basic filters.
 
 ## How it works
 
-The pipeline integrates match data, physical performance, club form and results into a single source of data truth, then applies
-the same standardized methods to both national teams.
+The pipeline integrates match data, physical performance, club performance and results into a single source of data truth, with
+the same measures and checks for both national teams.
 
 ```mermaid
 flowchart LR
@@ -42,18 +41,18 @@ flowchart LR
   T[Join sources,<br>drop names] --> Q{Quality<br>checks}
   Q -- fail --> K[Keep last<br>good data]
   Q -- pass --> S[(SQLite or<br>Azure SQL)]
-  S --> V[SQL views] --> M[Models and<br>simulation] --> R[Static page<br>EN + FR]
+  S --> V[One record<br>per match] --> R[Interactive page<br>EN + FR]
 ```
 
 | Folder | What is in it |
 |---|---|
-| [`src/perfreview`](src/perfreview) | Loaders, quality checks, database code, analysis and page builder |
-| [`sql/views.sql`](sql/views.sql) | Reporting views that run on both SQLite and Azure SQL |
-| [`config/canada.yaml`](config/canada.yaml) | The settings for this review |
+| [`src/perfreview`](src/perfreview) | Loaders, quality checks, database code and page builder |
+| [`sql/views.sql`](sql/views.sql) | The match record and other reporting views, for both SQLite and Azure SQL |
+| [`config/canada.yaml`](config/canada.yaml) | The team, tournaments and sources |
 | [`infra/azure`](infra/azure) | Script for a free, password-free Azure SQL Database, plus access roles |
-| [`results`](results) | Team-level results behind the page |
+| [`results`](results) | The team-level data behind the page |
 | [`tests`](tests) | Tests for the loaders, database, privacy rules and written claims |
-| [`.claude/skills`](.claude/skills/national-team-review/SKILL.md) | A Claude skill for repeating the review |
+| [`.claude/skills`](.claude/skills/national-team-review/SKILL.md) | A Claude skill for repeating this with another team or tournament |
 
 ## Run it
 
@@ -74,26 +73,20 @@ bash infra/azure/cloudshell.sh plan    # shows what would be created
 bash infra/azure/cloudshell.sh run     # creates the free database and runs the whole pipeline on it
 ```
 
-This ran from start to finish on live Azure SQL Database on December 31, 2026, with the same 27,830 rows, content fingerprint
-and results as the local run. It uses the free tier with a hard stop at the monthly limit, Microsoft Entra sign-in with no passwords, and a firewall rule
+The first version ran from start to finish on live Azure SQL Database on December 31, 2026, with the same 27,830 rows and results as
+the local run. It uses the free tier with a hard stop at the monthly limit, Microsoft Entra sign-in with no passwords, and a firewall rule
 for the Cloud Shell session only, which is removed afterwards. The default region is Canada East.
 For a Windows computer there is also [`deploy.ps1`](infra/azure/deploy.ps1), which has not been run yet.
 
-## Method
+## How the data is organized
 
-1. **Chance value.** Each shot starts with StatsBomb's expected goals (xG). A separate model built here gives a second opinion.
-2. **Accuracy.** A logistic model estimates how often other teams hit the target from the same shot, allowing for distance,
-   blockers, pressure, shot type and opponent strength.
-3. **Value once struck.** For shots on target, a second model uses placement to estimate the chance of a goal.
-4. **Luck.** Every shot is replayed 100,000 times to see how often chance alone gives a result this low.
-5. **Opponent strength.** Elo ratings are calculated from every senior international, using only earlier matches.
-
-Canada's own shots are never used to train the models. Models are tested on matches they have not seen.
-
-**How sturdy is it?** About 70% of the gap appears before the keeper. Two other model types put it at 65% and 73%.
-
-A **progressive pass** is a completed open-play pass that starts beyond a team's own 40% of the pitch and ends at least 25%
-closer to goal.
+1. **One record per match.** [`v_record`](sql/views.sql) has one row per team per match, whichever provider covered it.
+2. **One rule for who supplies what.** StatsBomb supplies the counts where it covers the match, and FIFA where it does not. Physical
+   data always comes from FIFA. Where both cover a match, FIFA's counts are kept beside StatsBomb's for checking.
+3. **Kept apart where definitions are too different.** FIFA counts far more crosses than StatsBomb, so only StatsBomb's are used.
+4. **One definition per measure**, shown on the page in both languages. FIFA's speed limits differ for men and women, and the page says so.
+5. **The sources' own numbers.** Expected goals come from StatsBomb or FIFA. The project counts, adds up and averages what the sources
+   provide, and does not estimate anything itself.
 
 ## Security, privacy and AI
 
